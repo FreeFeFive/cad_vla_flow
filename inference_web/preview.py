@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -13,6 +12,7 @@ sys.path[:0] = [str(ROOT), str(ROOT.parent)]
 
 import numpy as np
 
+from minimal_cad.runtime import freecad_environment
 from minimal_cad.standalone_inference import load_cloud
 
 
@@ -26,7 +26,7 @@ def mesh(step, destination, freecad_cmd):
         text=True,
         timeout=120,
         env={
-            **os.environ,
+            **freecad_environment(),
             "CAD_WEB_MESH_REQUEST": str(request),
             "PYTHONDONTWRITEBYTECODE": "1",
         },

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -14,6 +13,7 @@ import torch
 from minimal_cad.data import configure_legacy
 from minimal_cad.io import atomic_json, digest
 from minimal_cad.language import encode_fixed_scale_text
+from minimal_cad.runtime import freecad_environment
 
 
 def load_cloud(path):
@@ -129,7 +129,7 @@ def prepare_current_step(current_step, output, freecad_cmd, seed, timeout):
     result = subprocess.run(
         [str(freecad_cmd), str(worker)],
         env={
-            **os.environ,
+            **freecad_environment(),
             "CAD_AUTONOMOUS_INFERENCE_REQUEST": str(directory / "request.json"),
             "PYTHONDONTWRITEBYTECODE": "1",
         },

@@ -28,3 +28,19 @@ def freecad_command() -> Path:
     if packaged.is_file():
         return packaged
     return Path(shutil.which("FreeCADCmd") or shutil.which("freecadcmd") or "freecadcmd")
+
+
+def freecad_environment() -> dict[str, str]:
+    """Keep FreeCAD's embedded Python isolated from the model environment."""
+    env = os.environ.copy()
+    virtual_env = env.pop("VIRTUAL_ENV", None)
+    if virtual_env:
+        model_bin = (Path(virtual_env) / "bin").resolve()
+        env["PATH"] = os.pathsep.join(
+            entry for entry in env.get("PATH", os.defpath).split(os.pathsep)
+            if entry and Path(entry).resolve() != model_bin
+        )
+    env.pop("PYTHONHOME", None)
+    env.pop("PYTHONPATH", None)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    return env

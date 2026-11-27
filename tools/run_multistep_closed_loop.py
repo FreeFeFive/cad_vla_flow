@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from functools import partial
 from contextlib import ExitStack
 from dataclasses import asdict
 import fcntl
@@ -31,7 +32,7 @@ from minimal_cad.probe_inputs import rebuild_rollout_observation
 from tools.prepare_autonomous_cache import REMOVED_FEATURES
 
 
-from minimal_cad.runtime import FRONTEND_ASSETS, freecad_command
+from minimal_cad.runtime import FRONTEND_ASSETS, freecad_command, freecad_environment
 DEFAULT_FREECAD = str(freecad_command())
 DEFAULT_BUILDER = ROOT / "vendor/r23/tools/build_pointercad_brep_cache.py"
 MAX_ROLLOUT_STEPS = 64
@@ -269,7 +270,7 @@ def build_pointercad_asset(args: argparse.Namespace, step: Path, directory: Path
     }, separators=(",", ":")) + "\n", encoding="utf-8")
     output = directory / "pointercad"
     env = {
-        **os.environ,
+        **freecad_environment(),
         "CAD_VLA_FLOW_POINTERCAD_RUN": "1",
         "CAD_VLA_FLOW_POINTERCAD_MANIFESTS": str(manifest),
         "CAD_VLA_FLOW_POINTERCAD_ADMISSION": str(admission),
@@ -301,6 +302,7 @@ def render_surface(step: Path, output: Path, sample_id: str, work_dir: Path,
     renderer = FreeCADSurfaceRenderer(
         freecad_cmd=freecad_cmd,
         config=SurfaceSamplingConfig(num_points=raw_points, seed=20260924),
+        runner=partial(subprocess.run, env=freecad_environment()),
     )
     return renderer.render(step, output, sample_id=sample_id, work_dir=work_dir)
 

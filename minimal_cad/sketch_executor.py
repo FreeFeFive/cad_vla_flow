@@ -15,6 +15,7 @@ import subprocess
 from cad_foundation.kernel.freecad_renderer import render_freecad_eval_script
 from cad_foundation.vla.executor import ExecutionResult
 from cad_vla_flow.executor import CompiledProfileFreeCADExecutor
+from minimal_cad.runtime import freecad_environment
 from minimal_cad.sketch_geometry import SKETCH_EXECUTOR_CONTRACT
 
 EXECUTOR_CONTRACT = SKETCH_EXECUTOR_CONTRACT
@@ -58,7 +59,7 @@ class SketchFreeCADExecutor(CompiledProfileFreeCADExecutor):
         metrics.update(kernel_metric_available=False, kernel_raw_direct_measurement=raw)
         try:
             completed = subprocess.run([self.freecad_cmd, str(script_path)], check=False,
-                capture_output=True, text=True, timeout=self.timeout)
+                capture_output=True, text=True, timeout=self.timeout, env=freecad_environment())
             if completed.returncode != 0 or not output_json.is_file():
                 raise RuntimeError(f"Boolean audit worker failed: returncode={completed.returncode}; "
                                    f"{completed.stderr[-1500:]}")
@@ -111,7 +112,7 @@ class SketchFreeCADExecutor(CompiledProfileFreeCADExecutor):
         script_path.write_text(script, encoding="utf-8")
         try:
             completed = subprocess.run([self.freecad_cmd, script_path.as_posix()], check=False,
-                capture_output=True, text=True, timeout=self.timeout)
+                capture_output=True, text=True, timeout=self.timeout, env=freecad_environment())
         except (OSError, subprocess.TimeoutExpired) as error:
             return ExecutionResult(candidate_id, False, False, error=f"{type(error).__name__}:{error}")
         try:
