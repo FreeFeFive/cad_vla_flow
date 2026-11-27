@@ -8,6 +8,8 @@ cd cad_vla_flow
 uv sync --locked --extra gpu --extra web --extra cloud
 ```
 
+也可从源服务器传输 `data/cad-vla-flow.bundle`，然后在目标服务器执行 `git clone cad-vla-flow.bundle cad_vla_flow`，直接取得当前 Git 历史。若使用源服务器已建好的独立 uv 环境，在运行下列命令前执行 `export UV_PROJECT_ENVIRONMENT=.venv-portable`。
+
 `gpu` 安装 Sonata 使用的 CUDA 扩展，`web` 安装网页服务，`cloud` 安装读取 PLY/PCD 所需的 Open3D。只训练已有特征缓存时用 `uv sync --locked`。复现实验需要 DeepCAD 时再执行 `git submodule update --init third_party/DeepCAD`。
 
 主模型源码在 `minimal_cad/`，原本分散的 R23 兼容代码、CAD 几何库和 Sonata 源码在 `vendor/`。原训练和评估脚本仍在仓库中。依赖原始数据或历史实验目录的脚本需要在目标机器提供相应数据及路径。主模型推理、网页及下列训练入口使用仓库内的源码。
