@@ -1,0 +1,40 @@
+{
+  "kind": "synthetic CPU integrity smoke, not trained CAD performance",
+  "config": {
+    "hidden_dim": 256,
+    "command_layers": 8,
+    "parameter_layers": 4,
+    "heads": 8,
+    "ffn_multiplier": 4,
+    "dropout": 0,
+    "diffusion_steps": 100,
+    "max_commands": 60,
+    "max_parameters": 280,
+    "bins": 256,
+    "gaussian_variance": 2.0,
+    "scale_smoothness": 1.0,
+    "schedule": "layoutdiffusion_type",
+    "schedule_power": 4.0,
+    "boolean_priors": {},
+    "uniform_parameter_kernel": false,
+    "task_vocab_size": 31
+  },
+  "native_hidden_layers_steps": true,
+  "loss": 0.037727177143096924,
+  "command_loss": 0.014155292883515358,
+  "parameter_loss": 0.023571884259581566,
+  "parameter_count": 14569094,
+  "all_gradients_finite": true,
+  "sample_commands": [
+    [
+      5,
+      2,
+      5,
+      1
+    ]
+  ],
+  "sample_active_parameter_count": 29,
+  "seconds": 2.643672723788768,
+  "device": "cpu",
+  "torch_version": "2.4.0+cu118"
+}

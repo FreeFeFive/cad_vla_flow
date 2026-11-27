@@ -1,0 +1,19 @@
+{
+  "schema": "cad_autonomous.fiveview_input_preflight.v1",
+  "status": "PASS",
+  "date": "2026-10-16",
+  "canonical_transitions_checked": 1877,
+  "templates_with_verified_identity": 1877,
+  "current_surfaces_with_16384_finite_points_and_normals": 1877,
+  "goal_surfaces_with_16384_finite_points_and_normals": 1877,
+  "goal_normalization_exact_float32_matches": 1877,
+  "brep_assets_with_matching_current_step_sha256": 1877,
+  "unique_surface_assets_checked": 2568,
+  "unique_goal_surface_assets_checked": 691,
+  "all_current_goal_and_target_step_paths_exist": true,
+  "execution": "CPU_read_only_no_GPU_no_source_data_mutation",
+  "elapsed_seconds": 159.6,
+  "errors": [],
+  "source_cache": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/cache_sharded_aligned_zero2cad31_v1/cache_index.json",
+  "prepared_dir": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/rollout_templates_full_v1"
+}

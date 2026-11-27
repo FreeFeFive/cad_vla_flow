@@ -1,0 +1,56 @@
+# Virtual environments and device-specific configuration
+.venv/
+.venv-*/
+venv/
+env/
+.conda/
+conda-meta/
+.direnv/
+.envrc
+.env
+.env.*
+!.env.example
+!.env.template
+*.local.toml
+
+# Python caches, coverage, and build artifacts
+__pycache__/
+*.py[cod]
+.cache/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# Local training data, checkpoints, and outputs
+/data/
+/dataset/
+/datasets/
+/cache/
+/checkpoints/
+/weights/
+/outputs/
+/results/
+/runs/
+/cad_vla_flow_runs/
+/wandb/
+/logs/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+events.out.tfevents.*
+
+# Editor and OS files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

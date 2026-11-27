@@ -1,0 +1,31 @@
+{
+  "device": "cpu",
+  "seed": 20261018,
+  "input_points": 32,
+  "paper_architecture": false,
+  "parameters": 235367,
+  "losses": {
+    "loss": 12.59997844696045,
+    "type_loss": 1.125225305557251,
+    "loop_loss": 5.729751110076904,
+    "extrusion_loss": 5.6297454833984375,
+    "refiner_loss": 0.11525648087263107
+  },
+  "point_encoder_gradient_l1": 34.336088528856635,
+  "free_types": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "refined_shape": [
+    1,
+    5,
+    4,
+    6
+  ],
+  "note": "One synthetic update validates execution only; no training-quality claim"
+}

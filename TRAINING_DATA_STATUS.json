@@ -1,0 +1,171 @@
+{
+  "schema": "cad_autonomous.training_data_status.v1",
+  "generated_at": "2026-10-08T13:48:12+08:00",
+  "project_root": "/home/amax/LFM/CAD-VLA-FLOW-AUTONOMOUS-20260916",
+  "overall_status": "SUPERVISED_DATA_READY_DAGGER_PIPELINE_READY",
+  "repository_status": "UNAVAILABLE_EMPTY_GIT_METADATA",
+  "canonical_contract": {
+    "source": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_zero2cad_full_single_step_20261005_v3/cache_tensorized_full_v1/cache_index.json",
+    "source_sha256": "85fd3323641956763d4151037122185f6e2d1e11d156d3cec9fa4aa4145e1e31",
+    "language_vocab_size": 31,
+    "all_training_stages_spec_exact": true
+  },
+  "smoke_limits": {
+    "max_train_rows": 32,
+    "max_val_rows": 4,
+    "respected": true
+  },
+  "zero2cad_single_step_supervised": {
+    "status": "READY",
+    "selection_report": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_zero2cad_full_single_step_20261005_v3/selection_tensorized_v1/tensorization_report.json",
+    "source_train_rows": 12039,
+    "source_val_rows": 82,
+    "admitted_train_rows": 11603,
+    "admitted_val_rows": 82,
+    "quarantined_train_rows": 436,
+    "quarantine_policy": "reject_without_relabeling_or_surrogate_substitution",
+    "cache": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_zero2cad_full_single_step_20261005_v3/cache_tensorized_full_v1/cache_index.json",
+    "cache_sha256": "85fd3323641956763d4151037122185f6e2d1e11d156d3cec9fa4aa4145e1e31",
+    "cache_status": "COMPLETE",
+    "reused_train_rows": 9605,
+    "new_frontend_train_rows": 1998,
+    "full_tensor_schema_audit": {
+      "rows_checked": 11685,
+      "distinct_schemas": 1,
+      "status": "PASS"
+    },
+    "smoke_load": {
+      "train": 32,
+      "val": 4,
+      "status": "PASS"
+    }
+  },
+  "fusion360_multistep_supervised": {
+    "status": "READY",
+    "selection": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/training_selection_tensorized_v2/selection.json",
+    "selection_sha256": "604b4b70baae84fcd6f5542c8ed1d0a04eb13cdd2fa4d1a082fe66ae42d8fd69",
+    "trajectories": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/training_selection_tensorized_v2/trajectories.jsonl",
+    "trajectories_sha256": "1a9d0b147dbe83743574d7335115db4d6e1f4540e561cc501594c1ad5343c04c",
+    "trajectory_count": 720,
+    "design_count": 691,
+    "train_transition_count": 1877,
+    "tool_contract_val_count": 3,
+    "tool_contract_val_is_held_out_generalization": false,
+    "operation_distribution": {
+      "JoinFeatureOperation": 1025,
+      "CutFeatureOperation": 852
+    },
+    "goal_policy": "native_recorded_final_design_goal",
+    "trajectory_policy": "exact_recorded_current_to_next_state_continuity",
+    "native_next_preserved": true,
+    "surrogate_substitution_used": false,
+    "aligned_cache": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/cache_sharded_aligned_zero2cad31_v1/cache_index.json",
+    "aligned_cache_sha256": "165f9e9f8cbc56725bc3a68f38076a0cf1f2eb65210b602ff4b9b01ffa711e62",
+    "geometry_tensors_unchanged_in_alignment": true,
+    "cross_dataset_tensor_contract": {
+      "all_keys_equal": true,
+      "only_difference": "targets.distance_mm scalar dtype: Zero2CAD float64, Fusion360 float32",
+      "checkpoint_transfer_affected": false,
+      "sequential_training_smoke_passed": true
+    },
+    "smoke_load": {
+      "train": 8,
+      "val": 3,
+      "status": "PASS"
+    }
+  },
+  "closed_loop_rollout": {
+    "pipeline_status": "READY",
+    "full_observation_templates": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/rollout_templates_full_v1",
+    "template_report_sha256": "aa6d970ae108550541bbda04902b8ceb24da03eb2da813b1adf7c5e254d4120b",
+    "template_count": 1877,
+    "native_next_preserved": true,
+    "surrogate_substitution_used": false,
+    "smoke_rollout": {
+      "path": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/closed_loop_current_actor_smoke3x2_20261008_v2",
+      "summary_sha256": "4dbc8e3d0b99778cf0c8b3af167ff03d62c61980b8fe8f2386016bdb80f4f255",
+      "actor": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_real10000_language_fixed_single_step_20260924_v1/train_v1/final.pt",
+      "actor_sha256": "f16a0aeb1848576fb3dade13e34821d3b8b2e58db28c12845b499dd4efd3dafa",
+      "trajectories": 3,
+      "attempted_transitions": 6,
+      "inference_completed": 6,
+      "executed_and_solid_valid": 5,
+      "strict_success": 0,
+      "teacher_recovery_attempted": 1,
+      "teacher_recovery_succeeded": 1,
+      "rollin_completed_trajectories": 3,
+      "next_state_source": "previous_actor_or_strict_teacher_recovery_FreeCAD_STEP"
+    }
+  },
+  "dagger": {
+    "pipeline_status": "READY",
+    "current_actor_cache_status": "SMOKE_ONLY_NOT_FORMAL_POSTTRAIN_DATA",
+    "cache": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/cache_sharded_aligned_zero2cad31_v1/dagger_current_actor_strict_smoke32_v3/cache.pt",
+    "cache_sha256": "333b09227d8382e002ba59ad8dfc3e98f1ce3045dbcdfc795c8e727979c42256",
+    "oracle_policy": "strict",
+    "candidate_states": 3,
+    "strict_admitted_states": 1,
+    "strict_rejected_states": 2,
+    "base_train_rows": 31,
+    "aggregate_train_rows": 32,
+    "val_rows": 1,
+    "canonical_spec_exact": true,
+    "provenance_binding": {
+      "source_cache_sha256": "165f9e9f8cbc56725bc3a68f38076a0cf1f2eb65210b602ff4b9b01ffa711e62",
+      "rollout_summary_sha256": "4dbc8e3d0b99778cf0c8b3af167ff03d62c61980b8fe8f2386016bdb80f4f255",
+      "oracle_audit_sha256": "086279274a1a351fdcbd2a3fbd523c564e99aad5874fe043d9f8c945372bdc6e",
+      "case_hashes_bound": true,
+      "builder_source_count": 115
+    },
+    "required_after_each_actor_update": "rerun_closed_loop_rollout_then_build_strict_dagger_cache",
+    "reason": "DAgger observations are actor-dependent and must remain on-policy"
+  },
+  "sequential_training_smoke": {
+    "status": "PASS",
+    "interpretation": "trainer_and_checkpoint_contract_only_not_quality_or_CAD_success",
+    "zero2cad": {
+      "run": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_zero2cad_full_single_step_20261005_v3/cache_tensorized_full_v1/train_smoke8x4_2plus2_v1",
+      "train": 8,
+      "val": 4,
+      "discrete_updates": 2,
+      "flow_updates": 2,
+      "final_checkpoint_sha256": "c34f934ad6488239de2f3f45278b3e1b8eb3017c91ce11a3e8753c0cc9f72fed"
+    },
+    "fusion360_from_zero2cad": {
+      "run": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/cache_sharded_aligned_zero2cad31_v1/train_smoke8x3_2plus2_from_zero2cad_v1",
+      "train": 8,
+      "val": 3,
+      "discrete_updates": 2,
+      "flow_updates": 2,
+      "final_checkpoint_sha256": "4b497a955b11b7ab2478faed37214a839397a53b1306603756cf3f741322edb1"
+    },
+    "dagger_from_fusion360": {
+      "run": "/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_native_multistep_all_20261006_v1/cache_sharded_aligned_zero2cad31_v1/dagger_current_actor_strict_smoke32_v3/train_smoke_2plus2_from_multistep_v1",
+      "train": 32,
+      "val": 1,
+      "discrete_updates": 2,
+      "flow_updates": 2,
+      "final_checkpoint_sha256": "ab40e49f267df898c471e1dc09ce14e0b5e53d58221f50d38cd33607e068a572"
+    }
+  },
+  "next_training_order": [
+    "train_zero2cad_single_step_supervised",
+    "initialize_and_train_fusion360_multistep_supervised",
+    "rollout_the_new_actor_with_real_FreeCAD_state_feedback",
+    "build_strict_dagger_cache_from_that_rollout",
+    "initialize_and_train_on_aggregated_dagger_states"
+  ],
+  "validation": {
+    "python_compile": "PASS",
+    "shell_syntax": "PASS",
+    "targeted_pytest": "23 passed",
+    "full_pytest": {
+      "status": "FAILED_HISTORICAL_FIXTURE_HASH_DRIFT",
+      "result": "320 passed, 8 skipped, 3 failed",
+      "failures": "tests/test_sketch_data.py::test_gpu_preflight_rechecks_saved_inputs_and_labels (3 parameterizations)",
+      "cause": "historical cad_sketch_smoke preflight binds an older R23 cad_vla_flow/dataset.py hash",
+      "current_scope_regression": "320 passed, 8 skipped, 3 deselected"
+    },
+    "data1_capacity_at_validation": "323G available, 98% used"
+  }
+}

@@ -1,0 +1,4 @@
+[submodule "third_party/DeepCAD"]
+	path = third_party/DeepCAD
+	url = https://github.com/rundiwu/DeepCAD.git
+	ignore = untracked

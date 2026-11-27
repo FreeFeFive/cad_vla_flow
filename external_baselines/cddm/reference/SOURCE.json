@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/microsoft/LayoutGeneration",
+  "commit": "1498ff300710b4fc204aece537582d37ca447fc7",
+  "source_path": "LayoutDiffusion/improved-diffusion/improved_diffusion/discrete_diffusion.py",
+  "selected_function": "alpha_schedule(matrix_policy=1), at1 and ct1, type token schedule",
+  "verified_paper": "LayoutDiffusion: Improving Graphic Layout Generation by Discrete Diffusion Probabilistic Models, ICCV 2023; Junyi Zhang, Jiaqi Guo, Shizhao Sun, Jian-Guang Lou, Dongmei Zhang",
+  "files_sha256": {
+    "discrete_diffusion.py.txt": "bc7ed2dae9a03e29d6da192782bdf611ef7797d2840a027adccd763fc7396203",
+    "README.md": "adc5f16ed0a86ad2c1b59d13b5706b7390c13b1fc886df62b234552ca276a338",
+    "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+  }
+}
