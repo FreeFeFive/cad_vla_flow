@@ -1,0 +1,8 @@
+{
+  "max_point_chamfer_norm": 0.02,
+  "min_point_fscore_2pct": 0.9,
+  "max_volume_rel_error": 0.01,
+  "max_area_rel_error": 0.01,
+  "max_kernel_symmetric_difference_rel_change": 0.02,
+  "point_sample_count": 4096
+}

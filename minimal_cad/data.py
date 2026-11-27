@@ -9,18 +9,18 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import sys
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 import torch
 
+from .runtime import DEFAULT_SOURCE, FRONTEND_ASSETS, WEIGHTS, configure_imports
+
 SCHEMA = "cad_sketch.frozen_c_cache.v1"
 LEGACY_SCHEMA = "cad_minimal.frozen_c_cache.v1"
 CAPACITY_SCHEMA = "cad_sketch.single_plane_capacity.v1"
-DEFAULT_SOURCE = Path("/home/amax/LFM/CAD-VLA-FLOW-ONLINE-RL-R23-QCRIT-HOTFIX3-20260911")
-DEFAULT_CONFIG = Path("/data1/LFM_data/cad_vla_flow_runs/cad_flow_dense1088_r21_hotfix1_20260910_163340_794596/config_resolved.json")
-DEFAULT_CHECKPOINT = Path("/data1/LFM_data/cad_vla_flow_runs/cad_flow_face_selection_r20_smoke_20260909_235543_368164/C/best.pt")
+DEFAULT_CONFIG = FRONTEND_ASSETS / "config_resolved.json"
+DEFAULT_CHECKPOINT = WEIGHTS / "r20-c" / "best.pt"
 CAPACITY = {"max_profiles": 2, "max_loops": 3, "max_curves": 16,
             "max_control_points": 2, "max_knots": 4}
 OBSERVATION_FIELDS = (
@@ -34,9 +34,7 @@ OBSERVATION_FIELDS = (
 
 def configure_legacy(source_root: str | Path = DEFAULT_SOURCE) -> Path:
     root = Path(source_root).resolve()
-    for path in (root / "src", Path("/home/amax/LFM"), Path("/data1/models-sht/models/repos/sonata")):
-        if str(path) not in sys.path:
-            sys.path.insert(0, str(path))
+    configure_imports(root)
     return root
 
 
@@ -240,7 +238,10 @@ def load_frozen_c(checkpoint: str | Path, config: Mapping, receipt: Mapping, voc
     source_pointer_index = receipt["cache_indices"]["pointercad_brep_index"]["source_path"]
     if contract.get("pointercad_brep_index_sha256") != sha256(source_pointer_index):
         raise ValueError("C checkpoint parent Pointer-CAD index identity differs")
-    model = FaceSelectionAblationModel(source_cfg, action, "C")
+    runtime_cfg = copy.deepcopy(source_cfg)
+    if Path(checkpoint).resolve() == DEFAULT_CHECKPOINT.resolve():
+        runtime_cfg["sonata"]["model_path"] = str(WEIGHTS / "sonata")
+    model = FaceSelectionAblationModel(runtime_cfg, action, "C")
     expected = {key for key in model.state_dict() if not key.startswith("surface_encoder.backbone.")}
     source = payload["model"]
     if expected != set(source):
@@ -254,7 +255,7 @@ def load_frozen_c(checkpoint: str | Path, config: Mapping, receipt: Mapping, voc
     model.to(device)
     model.prepare_for_execution(device)
     model.requires_grad_(False).eval()
-    sonata_path = Path(source_cfg["sonata"]["model_path"])
+    sonata_path = Path(runtime_cfg["sonata"]["model_path"])
     if sonata_path.is_dir():
         sonata_path /= source_cfg["sonata"].get("checkpoint_name", "sonata.pth")
     if sha256(sonata_path) != contract.get("sonata_checkpoint_sha256"):

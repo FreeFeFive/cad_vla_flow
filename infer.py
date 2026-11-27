@@ -19,10 +19,9 @@ ROOT = Path(__file__).resolve().parent
 RUN = ROOT.parent / "cad_vla_flow_runs/cad_autonomous_real1000_20260917_v1"
 # 直接运行本文件即可，不必手动拼接旧版依赖的 PYTHONPATH。
 # 放在既有 PYTHONPATH 前面，避免误导入服务器上更早的 cad_vla_flow 包。
-sys.path[:0] = [str(ROOT), str(ROOT.parent / "CAD-VLA-FLOW-ONLINE-RL-R23-QCRIT-HOTFIX3-20260911/src"),
-                str(ROOT.parent), "/data1/models-sht/models/repos/sonata"]
-os.environ.setdefault("CUDA_VISIBLE_DEVICES", "3")
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+from minimal_cad.runtime import configure_imports
+
+configure_imports()
 
 import torch
 from minimal_cad.data import load_cache, load_frozen_c, frozen_features, DEFAULT_CONFIG, DEFAULT_CHECKPOINT

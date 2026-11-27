@@ -1,0 +1,232 @@
+# Full Profile/Sketch Flow smoke.  This is intentionally one real transition,
+# but every decoder and executor path is the production implementation.
+project:
+  name: cad_vla_causal_profile_flow_smoke
+  stage: action_state_delta_profile_flow
+  strict_production: true
+  require_gt_profile_roundtrip: true
+
+paths:
+  run_dir: ${CAD_VLA_PROFILE_RUN_DIR}
+  vocab: ${CAD_VLA_DATA_ROOT}/fusion360_point_delta_v1/vocab/fusion_point_delta_vocab.json
+
+data:
+  train_manifest: ${FLOW_PROFILE_SMOKE_MANIFEST}
+  val_manifest: ${FLOW_PROFILE_SMOKE_MANIFEST}
+  num_points: 512
+  max_text_tokens: 64
+  max_entities: 64
+  entity_feature_dim: 16
+  max_train_rows: 1
+  max_val_rows: 1
+  num_workers: 2
+  seed: 20260802
+  require_profile_target: true
+  max_pointer_match_score: 0.02
+  min_pointer_match_margin: 0.005
+  # The deployed renderer has no NurbsCurve3D branch.  Preserve every
+  # transition by converting each complete NURBS to an auditable Line3D
+  # polyline target, then execute that target and regenerate next-state and
+  # Point-Delta supervision from the resulting real OpenCascade solid.
+  profile_curve_replacement:
+    policy: adaptive_polyline
+    chord_tolerance_mm: 0.1
+    max_segments_per_nurbs: 32
+    max_subdivision_depth: 32
+    closure_tolerance_mm: 0.0000001
+    regenerate_surrogate_next_state: true
+    allow_sample_drop: false
+    # Explicitly keep periodic/unclamped NURBS by using the audited control
+    # polygon replacement when an evaluable error estimate is unavailable.
+    # This relaxes approximation fidelity, never the no-drop or real-executor
+    # requirements; every resulting surrogate state is regenerated below.
+    allow_unbounded_replacement_error: true
+  # These are hard acceptance limits, never truncation limits.  The target
+  # builder reports the required values before training and the dataset raises
+  # if the selected real sample exceeds any field.
+  profile_capacity:
+    max_profiles: 8
+    max_loops: 8
+    max_curves: 128
+    max_control_points: 64
+    max_knots: 128
+
+model:
+  hidden_dim: 192
+  num_heads: 6
+  num_state_tokens: 8
+  condition_depth: 2
+  action_flow_depth: 2
+  skeleton_flow:
+    architecture: transformer_base
+    model_dim: 512
+    num_layers: 6
+    num_heads: 8
+    feedforward_dim: 2048
+    dropout: 0.1
+  state_flow_depth: 2
+  entity_feature_dim: 16
+  dropout: 0.05
+  # Formal, analytic and ordered coarse-to-fine distance contract.  The code
+  # identifies an exact scale-invariant magnitude interval; the continuous
+  # flow predicts only the bounded within-bin atanh residual.  This is not the
+  # legacy learned Joint Typed-FSQ and has no external checkpoint dependency.
+  ordered_magnitude_fsq:
+    schema: cad_vla_flow.ordered_magnitude_fsq.v1
+    bin_count: 256
+    max_magnitude_ratio: 32.0
+    latent_contraction: 0.999755859375
+  # Formal compiler/executor capability contract.  Other extent tokens remain
+  # in the dataset vocabulary for stable ids, but are masked in both CTMC
+  # training and inference and are rejected if encountered as GT.
+  parameter_execution_contract:
+    schema: cad_vla_flow.parameter_execution_contract.v1
+    executor_schema: freecad.part.extrude_boolean.v2
+    supported_operations:
+      - JoinFeatureOperation
+      - CutFeatureOperation
+    supported_extent_types:
+      - OneSideFeatureExtentType
+  # Independent categorical CTMC after Profile generation.
+  parameter_flow_depth: 2
+  profile_flow:
+    enabled: true
+    # Match the deployed CAD-VLA-POINTER renderer exactly.  Raw NURBS are
+    # converted in the data pipeline above; the learned CTMC and executor see
+    # only this explicit three-curve output space.
+    allowed_curve_types:
+      - Line3D
+      - Circle3D
+      - Arc3D
+    heads: 6
+    dropout: 0.05
+    delta_tokens: 8
+    capacity:
+      max_profiles: 8
+      max_loops: 8
+      max_curves: 128
+      max_control_points: 64
+      max_knots: 128
+      max_nurbs_degree: 12
+    # V3.2 predicts an ordered coarse cell before the continuous within-cell
+    # residual.  Every field is explicit because the FSQ module has no
+    # configuration defaults and legacy geometry representations are invalid.
+    geometry_fsq:
+      schema: cad_vla_flow.profile_geometry_fsq.v1
+      slot_kinds:
+        - signed
+        - signed
+        - signed
+        - signed
+        - positive
+      bin_count: 256
+      max_normalized_magnitude: 4.0
+      latent_contraction: 0.999755859375
+  sonata:
+    backend: sonata
+    model_path: ${SONATA_MODEL_PATH}
+    checkpoint_name: sonata.pth
+    require_checkpoint: true
+    force_fp32: true
+    output_dim: 1088
+    concat_unpool_steps: 2
+    grid_size: 0.02
+    patch_size: 512
+    enable_flash: false
+    shuffle_orders: false
+    freeze: true
+    train_last_stages: 0
+
+loss:
+  schema: cad_vla_flow.profile_geometry_training_objective.v3
+  # Every loss names its causal stage.  The low-weight skeleton effect heads
+  # are proposal priors; the full-action heads are the physical verifiers.
+  skeleton_action: 1.0
+  skeleton_state: 0.25
+  skeleton_delta: 0.25
+  profile: 1.0
+  parameter: 1.0
+  distance: 1.0
+  full_state: 1.0
+  full_delta: 1.0
+  state_endpoint_weight: 0.5
+  distance_endpoint_weight: 0.5
+  profile_topology_weight: 1.0
+  profile_geometry_weight: 1.0
+  geometry_fsq_weight: 1.0
+  distance_fsq_training:
+    ordinal_loss_weight: 1.0
+    class_balance_power: 0.5
+    class_balance_max_weight: 6.0
+    loss_weight: 2.0
+  geometry_residual_weight: 1.0
+  cell_consistency_weight: 1.0
+  # Three different endpoint semantics remain explicit in v3.2.  The local term
+  # is a one-step velocity extrapolation, clean is an independent denoising
+  # head, and rollout is a complete differentiable velocity ODE trajectory.
+  profile_local_endpoint_weight: 0.25
+  profile_clean_endpoint_weight: 0.5
+  profile_rollout_endpoint_weight: 0.5
+  profile_constraint_weight: 0.1
+  profile_shape_weight: 0.25
+  profile_shape_centroid_weight: 1.0
+  profile_shape_bbox_weight: 1.0
+  profile_shape_edge_vector_weight: 0.5
+  profile_shape_edge_length_weight: 1.0
+  profile_shape_signed_area_weight: 0.5
+  profile_shape_turning_angle_weight: 0.25
+  profile_shape_dihedral_vertex_weight: 0.25
+  profile_shape_boundary_chamfer_weight: 1.0
+  profile_shape_self_intersection_weight: 0.1
+  profile_rollout_steps: 4
+  profile_boundary_samples_per_edge: 4
+  # Use the same current->predicted-next State Flow ODE definition that
+  # inference uses before decoding Profile topology and geometry.
+  profile_state_steps: 8
+
+optimizer:
+  lr: 0.0001
+  weight_decay: 0.05
+  warmup_steps: 5
+
+training:
+  seed: 20260802
+  precision: bf16
+  batch_size: 1
+  max_train_steps: 300
+  max_grad_norm: 1.0
+  log_every_steps: 5
+  eval_every_steps: 50
+  val_max_batches: 1
+  save_every_steps: 100
+
+inference:
+  candidate_count: 8
+  action_flow_steps: 12
+  parameter_flow_steps: 12
+  state_flow_steps: 8
+  distance_flow_steps: 16
+  profile_topology_steps: 16
+  profile_geometry_fsq_steps: 16
+  profile_geometry_residual_steps: 24
+  temperature: 0.8
+  # The smoke has only eight candidates, so execute all of them.  A final-goal
+  # latent score is not allowed to discard the correct next action beforehand.
+  execute_top_k: 8
+  freecad_timeout: 240
+  tessellation_tolerance: 0.2
+  executor_point_sample_count: 4096
+  success_thresholds:
+    max_point_chamfer_norm: 0.05
+    min_point_fscore_2pct: 0.75
+    max_volume_rel_error: 0.25
+    max_area_rel_error: 0.25
+    max_kernel_symmetric_difference_rel_change: 0.35
+  score_weights:
+    policy: 0.1
+    execution: 1.0
+    solid_validity: 1.0
+    goal_distance: 4.0
+    goal_fscore: 1.0
+    constraints: 0.5
+    program_cost: 0.05

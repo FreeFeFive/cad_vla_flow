@@ -1,0 +1,253 @@
+{
+  "schema": "cad_vla_flow.portable_code_release.v1",
+  "artifact_type": "portable_code_bundle",
+  "package_name": "cad-vla-flow",
+  "package_version": "3.3.3",
+  "release_date": "2026-08-07",
+  "bundle_revision": "R4-STRICT-ROUNDTRIP-HOTFIX",
+  "archive_filename": "CAD-VLA-FLOW-CAUSAL-PROFILE-V3.3.3-R4-STRICT-ROUNDTRIP-HOTFIX-LINUX-PORTABLE-20260807.zip",
+  "portable_archive_policy": {
+    "root": "CAD-VLA-FLOW/",
+    "entry_names": "ascii",
+    "separator": "/",
+    "text_encoding": "utf-8-no-bom",
+    "text_newlines": "lf"
+  },
+  "checkpoint_schema": "cad_vla_flow.causal_profile_flow_checkpoint.v10",
+  "rollout_schema": "cad_vla_flow.causal_profile_flow_rollout.v9",
+  "causal_model_api_contract": {
+    "schema": "cad_vla_flow.causal_model_api_contract.v2"
+  },
+  "profile_gt_roundtrip_schema": "cad_vla_flow.profile_gt_roundtrip.v7",
+  "profile_representation": {
+    "id": "cad_vla_flow.profile_shared_vertices.v1",
+    "sha256": "7be8af524c3d61ac22905766276a321e2cca491ab1aa23bc3952a88078b4dc8d"
+  },
+  "profile_geometry_fsq_contract": {
+    "schema": "cad_vla_flow.profile_geometry_fsq.v1",
+    "config": {
+      "schema": "cad_vla_flow.profile_geometry_fsq.v1",
+      "slot_kinds": [
+        "signed",
+        "signed",
+        "signed",
+        "signed",
+        "positive"
+      ],
+      "bin_count": 128,
+      "max_normalized_magnitude": 4.0,
+      "latent_contraction": 0.999755859375
+    },
+    "config_sha256": "f337a9efe8f87e87d2172c75e87c6241bd8acd1fac3771902f66684e6438f76f",
+    "sha256": "f337a9efe8f87e87d2172c75e87c6241bd8acd1fac3771902f66684e6438f76f"
+  },
+  "profile_geometry_flow_contract": {
+    "schema": "cad_vla_flow.profile_geometry_flow_contract.v3",
+    "sha256": "15f820102c9bb3857814bf9a8dc462473088d9099090fafa1a8fdc74286bc29d"
+  },
+  "profile_training_objective_contract": {
+    "schema": "cad_vla_flow.profile_geometry_training_objective.v3",
+    "sha256": "82ef18d616fc85636feca1f35fef8f103de7b8b5d4c87ce17dfe2054fcbacc98"
+  },
+  "fusion_profile_coordinate_contract": {
+    "schema": "cad_vla_flow.fusion_profile_coordinate_contract.v1",
+    "source": {
+      "curve_point_space": "sketch_local",
+      "length_unit": "cm",
+      "frame_authority": "sketch.transform"
+    },
+    "output": {
+      "curve_point_space": "model",
+      "length_unit": "mm",
+      "profile_geometry_plane_authority": "sketch.transform",
+      "reference_plane_semantics": "semantic_reference_only"
+    },
+    "sha256": "acc2455a3e5310706fbf63e07dc3c7b566a1d56b472a137f75987920373f79b0"
+  },
+  "profile_data_schemas": {
+    "profile_target": "cad_vla_flow.profile_target.v6",
+    "profile_augmented_manifest": "cad_vla_flow.profile_augmented_manifest.v6",
+    "dataset_contract": "cad_vla_flow.dataset_contract.v3",
+    "dataset_contract_set": "cad_vla_flow.dataset_contract_set.v4",
+    "profile_population_census": "cad_vla_flow.profile_population_census.v2",
+    "pilot_selection": "cad_vla_flow.pilot_selection.v3",
+    "selected_smoke_sample": "cad_vla_flow.selected_smoke_sample.v3"
+  },
+  "cad_length_quantization_sha256": "d905c0aeb82abcf0fe986f975d79e64ab484691b5001c9ae981fa37e3425c46c",
+  "canonical_dataset_compiler": {
+    "script": "build_unified_canonical_dataset.sh",
+    "sources": [
+      "fusion360_gallery",
+      "zero_to_cad"
+    ],
+    "job_schema": "cad_vla_flow.canonical_dataset_job.v1",
+    "pass_schema": "cad_vla_flow.canonical_dataset_job_pass.v1",
+    "job_index_schema": "cad_vla_flow.canonical_dataset_compiler.v1#prepare_jobs",
+    "roundtrip_aggregate_schema": "cad_vla_flow.canonical_roundtrip_aggregate.v1",
+    "dataset_contract_schema": "cad_vla_flow.canonical_dataset_contract.v1",
+    "admission_schema": "cad_vla_flow.canonical_dataset_admission.v1",
+    "zero_to_cad_trace_schema": "cad_vla_flow.zero_to_cad.strict_trace.v1",
+    "zero_to_cad_adapter_schema": "cad_vla_flow.zero_to_cad.profile_adapter.v1",
+    "summary_hash_schema": "cad_vla_flow.typed_finite_json_sha256.v1",
+    "summary_hash_contract_sha256": "d367cca5a85b6b8f8bc0c128c8da6e0e63a717b49a9da596bf2d311fb20bdf85",
+    "implementation_revision": "v333-r4-strict-roundtrip-hotfix-v1",
+    "admission_required_before_training": true,
+    "model_architecture_changed": false
+  },
+  "wheel": {
+    "path": "dist/cad_vla_flow-3.3.3-py3-none-any.whl",
+    "sha256": "d41e431dae02c4e84f35d17b6f3fcf4a5e4c6859ce9c937653d8636caab31316"
+  },
+  "documentation": {
+    "readme_zh": {
+      "path": "README_ZH.md",
+      "sha256": "faec0502891c255e6e9e441f105e7a72ac05e2f45488f941a25ad669b1cefbca"
+    },
+    "profile_geometry_fsq_v32_zh": {
+      "path": "docs/profile-geometry-fsq-v32-zh.md",
+      "sha256": "eb52c52a2f370c2787de785ca7d6671848e12905737514c49a11c0477851929b"
+    },
+    "server_commands_v333_zh": {
+      "path": "SERVER_COMMANDS_V3.3.3_ZH.md",
+      "sha256": "b4a4e9ddae4898dfd2bfd2d1a45fd80b6eabf6254d7b685d0f9687cc834b9af4"
+    },
+    "release_notes_v333_zh": {
+      "path": "RELEASE_NOTES_V3.3.3_ZH.md",
+      "sha256": "687b486098ab268cec2269ad1aec03a4a65147cbee23dfe964ca5ceb183890a9"
+    },
+    "release_notes_v333_r1_zh": {
+      "path": "RELEASE_NOTES_V3.3.3_R1_ZH.md",
+      "sha256": "ae1561e23d285eb5cf28bc99d62b7f7fe1fffb7c32cdfc85ee469ca933f02814"
+    },
+    "roundtrip_hotfix_resume_script": {
+      "path": "resume_profile_pilot_after_roundtrip_hotfix.sh",
+      "sha256": "7b099a0590619475abf6034fe57c7d776070d544684bf5eedc80e3434b022680"
+    },
+    "canonical_dataset_compiler_v333_r2_zh": {
+      "path": "CANONICAL_DATASET_COMPILER_V333_R2_ZH.md",
+      "sha256": "eeff3c3893897fe366c778422f7f07135c5a84bd69d60d176b2ffad7f62313a3"
+    },
+    "server_commands_v333_r2_zh": {
+      "path": "SERVER_COMMANDS_V3.3.3_R2_ZH.md",
+      "sha256": "1a8407793a16f5ebc86a7c5038c8c661eda952da9b3de1a3981ca6a7692de1ef"
+    },
+    "release_notes_v333_r2_zh": {
+      "path": "RELEASE_NOTES_V3.3.3_R2_ZH.md",
+      "sha256": "7535290f4e4e4faafc67b8e1487941789774b60af14135d49cc776413d54f206"
+    },
+    "server_commands_v333_r3_zh": {
+      "path": "SERVER_COMMANDS_V3.3.3_R3_ZH.md",
+      "sha256": "cd7fc141f9072c9a7734c6fcc07e3805bc0a03219d185125327fcbfd0d5cdb2c"
+    },
+    "release_notes_v333_r3_zh": {
+      "path": "RELEASE_NOTES_V3.3.3_R3_ZH.md",
+      "sha256": "673f8862c9cc86d5eb636dd9898fbc5b0eb77eb2eab48f973ad02a85c018c017"
+    },
+    "server_commands_v333_r4_zh": {
+      "path": "SERVER_COMMANDS_V3.3.3_R4_ZH.md",
+      "sha256": "222733b771a15a035cc339ff377b5f3f357b65c1bb2f74851505f89477132f72"
+    },
+    "release_notes_v333_r4_zh": {
+      "path": "RELEASE_NOTES_V3.3.3_R4_ZH.md",
+      "sha256": "cdfef43fad1d0ba7df1717753a1dd7b9cad91f935b81e393d54928d2931ced3f"
+    },
+    "canonical_dataset_build_script": {
+      "path": "build_unified_canonical_dataset.sh",
+      "sha256": "7d85ac01e7e70904aa0c3eee700127a505b449375de5123e0b2be34fe93cca31"
+    }
+  },
+  "legacy_documentation": {
+    "docs/cad-flow-training-inference-architecture.png": "legacy_v3.1_not_recommended",
+    "docs/cad-vla-flow-architecture-and-modules-zh.docx": "legacy_v3.1_not_recommended"
+  },
+  "profile_curve_execution_contract": {
+    "renderer_required_curve_types": [
+      "Arc3D",
+      "Circle3D",
+      "Line3D"
+    ],
+    "nurbs_training_target_policy": "adaptive_polyline_before_tensorization",
+    "inference_curve_replacement_allowed": false,
+    "executor_omitted_whitelist_policy": "current_server_three_curve_fail_closed"
+  },
+  "python_requires": ">=3.10",
+  "external_runtime": {
+    "cad_vla_base": "CAD-VLA-POINTER1, CAD-VLA-POINTER, or compatible CAD-VLA source tree",
+    "sonata": "official checkpoint and source tree",
+    "cad_kernel": "FreeCAD/OpenCascade via freecadcmd",
+    "dataset": "Fusion360 point-delta/reconstruction assets and ADSKAILab/Zero-To-CAD-100k",
+    "zero_to_cad_python": "CadQuery plus pyarrow for a local snapshot, or datasets for Hugging Face streaming"
+  },
+  "data_contract_compatibility": {
+    "raw_step_rebuild_required": false,
+    "point_cloud_rebuild_required": false,
+    "profile_target_rebuild_required": true,
+    "surrogate_rebuild_required_for_representation": true,
+    "surrogate_rebuild_required": true,
+    "v333_pretraining_manifests_reusable": false,
+    "old_profile_checkpoint_strict_resume_allowed": false,
+    "new_model_training_required": true
+  },
+  "multi_part_pilot": {
+    "selection_schema": "cad_vla_flow.pilot_selection.v3",
+    "population_census_schema": "cad_vla_flow.profile_population_census.v2",
+    "coverage_schema": "cad_vla_flow.availability_aware_coverage.v1",
+    "selection_feasibility_solver": "scipy_milp_highs_exact_split_coverage_v1",
+    "random_search_feasibility_authoritative": false,
+    "dataset_contract_set_schema": "cad_vla_flow.dataset_contract_set.v4",
+    "summary_schema": "cad_vla_flow.profile_pilot_summary.v1",
+    "checkpoint_selection_schema": "cad_vla_flow.profile_pilot_checkpoint_selection.v1",
+    "train": {"transitions": 24, "designs": 24},
+    "validation": {"transitions": 8, "designs": 8},
+    "test": {"transitions": 8, "designs": 8},
+    "transitions_per_design": 1,
+    "design_ids_disjoint": true,
+    "strict_gt_freecad_roundtrip_rows": 40,
+    "initial_train_steps": 3000,
+    "optional_continuation_steps": 5000,
+    "deterministic_validation": true,
+    "real_cad_checkpoint_selection": true
+  },
+  "reporter_hotfixes": [
+    {
+      "id": "profile_geometry_fsq_float32_forward_consistency.v1",
+      "validation": "abs(tanh(latent)-contraction*residual_unit)<=8*float32_epsilon",
+      "model_or_checkpoint_changed": false,
+      "rollout_changed": false
+    },
+    {
+      "id": "profile_shared_vertex_tensor_alias.v1",
+      "validation": "Line/Arc endpoints and nonperiodic NURBS endpoint control points are bit-exact aliases of loop_vertex_uv",
+      "model_or_checkpoint_changed": false,
+      "data_assets_rebuild_required": false,
+      "strict_validation_relaxed": false
+    },
+    {
+      "id": "typed_finite_summary_hash.v1",
+      "validation": "finite binary64 diagnostics are projected to exact typed integer ratios before float-free canonical SHA-256",
+      "model_or_checkpoint_changed": false,
+      "cad_tick_contract_changed": false,
+      "strict_validation_relaxed": false
+    },
+    {
+      "id": "roundtrip_unscored_total_score_json.v1",
+      "validation": "only the unranked empty-score -Infinity sentinel becomes explicit JSON null; every other non-finite report value fails closed",
+      "roundtrip_schema": "cad_vla_flow.profile_gt_roundtrip.v7",
+      "model_or_checkpoint_changed": false,
+      "strict_validation_relaxed": false
+    },
+    {
+      "id": "profile_pointer_alignment_cad_tick_authority.v1",
+      "validation": "quantize_mm(raw_signed_offset_mm) must equal zero signed 0.001 mm ticks before pointer reframing",
+      "model_or_checkpoint_changed": false,
+      "cad_tick_contract_changed": false,
+      "strict_validation_relaxed": false
+    }
+  ],
+  "local_verification": {
+    "core_pytest": "422 passed",
+    "release_verification": "1 passed",
+    "full_pytest": "423 passed",
+    "wheel_import_verified": true
+  }
+}

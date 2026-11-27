@@ -1,0 +1,12 @@
+{
+  "schema": "cad_vla_flow.tensorization_behavioral_fingerprint.v1",
+  "implementation_revision": "v333_r1_shared_vertex_alias_float32_order",
+  "profile_normalization_scale_policy": "shared_point_scale_tensor_dtype_v1",
+  "target_tensor_dtype": "torch.float32",
+  "inverse_scale_arithmetic": "multiply_in_target_tensor_dtype",
+  "loop_vertex_authority": "loop_vertex_uv",
+  "legacy_curve_endpoint_policy": "bit_exact_alias_copy_after_quantization",
+  "nonperiodic_nurbs_endpoint_policy": "bit_exact_alias_copy_after_quantization",
+  "cad_length_tick_mm": 0.001,
+  "strict_validation_relaxed": false
+}

@@ -1,0 +1,30 @@
+"""Paths for the portable checkout and the FreeCAD subprocess."""
+from __future__ import annotations
+
+import os
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+VENDOR = ROOT / "vendor"
+DEFAULT_SOURCE = VENDOR / "r23"
+WEIGHTS = Path(os.environ.get("CAD_VLA_WEIGHTS", ROOT / "weights")).expanduser().resolve()
+RUNS = Path(os.environ.get("CAD_VLA_RUNS", ROOT / "runs")).expanduser().resolve()
+FRONTEND_ASSETS = WEIGHTS / "frontend-contract"
+
+
+def configure_imports(source_root: Path = DEFAULT_SOURCE) -> None:
+    for path in (VENDOR, VENDOR / "sonata", source_root / "src"):
+        if str(path) not in sys.path:
+            sys.path.insert(0, str(path))
+
+
+def freecad_command() -> Path:
+    command = os.environ.get("CAD_VLA_FREECAD")
+    if command:
+        return Path(shutil.which(command) or command)
+    packaged = Path("/usr/lib/freecad/bin/freecadcmd-python3")
+    if packaged.is_file():
+        return packaged
+    return Path(shutil.which("FreeCADCmd") or shutil.which("freecadcmd") or "freecadcmd")

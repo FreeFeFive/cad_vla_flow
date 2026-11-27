@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CAD 推理工作台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CAD 推理工作台首页">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="m16 3 12 7v13l-12 7-12-7V10L16 3Z" stroke="currentColor" stroke-width="1.6"/><path d="m4 10 12 7 12-7M16 17v13M10 7l12 7v12" stroke="currentColor" stroke-width="1.4"/></svg></span>
+      <span>CAD <b>LAB</b><small>几何建模工作台</small></span>
+    </a>
+    <div class="topbar-right"><span class="model-badge">论文主模型</span><span class="connection" id="connection"><i></i>正在连接</span></div>
+  </header>
+
+  <main>
+    <div class="page-heading"><div><div class="eyebrow">POINT CLOUD → CAD</div><h1>从输入几何，生成下一步 CAD</h1><p>上传当前实体和点云，描述建模目标，查看模型预测与执行结果。</p></div><span class="version-label">单步编辑 <span>／</span> STEP 输出</span></div>
+    <div class="workspace">
+      <section class="input-panel card" aria-labelledby="input-title">
+        <div class="panel-heading"><h2 id="input-title">输入与指令</h2><button class="text-button" id="example" type="button" disabled>载入示例 <span>↗</span></button></div>
+        <form id="inference-form">
+          <div class="upload-group">
+            <label class="field-label" for="current-step"><span class="field-number">01</span>当前 CAD<span class="required">必选</span></label>
+            <label class="drop-zone" data-role="current_step" tabindex="0">
+              <input id="current-step" name="current_step" type="file" accept=".step,.stp" aria-label="上传当前STEP文件">
+              <span class="upload-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+              <span class="file-copy"><strong>选择或拖入 STEP 文件</strong><small>编辑前的实体 · .step / .stp</small></span><span class="file-check">＋</span>
+            </label>
+          </div>
+          <div class="upload-group">
+            <label class="field-label" for="current-points"><span class="field-number">02</span>当前点云<span class="required">必选</span></label>
+            <label class="drop-zone" data-role="current_points" tabindex="0">
+              <input id="current-points" name="current_points" type="file" accept=".npz,.npy,.ply,.pcd,.xyz,.txt,.csv" aria-label="上传当前点云文件">
+              <span class="upload-icon"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="7" r="1.5"/><circle cx="13" cy="4" r="1.5"/><circle cx="19" cy="9" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="4" cy="15" r="1.5"/><circle cx="16" cy="16" r="1.5"/><circle cx="10" cy="20" r="1.5"/><circle cx="21" cy="20" r="1.5"/></svg></span>
+              <span class="file-copy"><strong>选择或拖入当前点云</strong><small>与当前 CAD 对应的点云</small></span><span class="file-check">＋</span>
+            </label>
+          </div>
+          <div class="upload-group">
+            <label class="field-label" for="target-points"><span class="field-number">03</span>目标点云<span class="required">必选</span></label>
+            <label class="drop-zone" data-role="target_points" tabindex="0">
+              <input id="target-points" name="target_points" type="file" accept=".npz,.npy,.ply,.pcd,.xyz,.txt,.csv" aria-label="上传目标点云文件">
+              <span class="upload-icon target"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5" stroke="currentColor" stroke-width="1.5"/></svg></span>
+              <span class="file-copy"><strong>选择或拖入目标点云</strong><small>希望得到的形状 · 无需目标 STEP</small></span><span class="file-check">＋</span>
+            </label>
+          </div>
+          <p class="input-note">点云支持 NPZ、NPY、PLY、PCD、XYZ、TXT、CSV。三份输入需使用相同坐标系，单位为毫米。</p>
+          <div class="instruction-heading"><label class="field-label" for="instruction"><span class="field-number">04</span>建模指令</label><select id="preset" aria-label="选择指令示例"><option value="circle">圆形轮廓</option><option value="closed">封闭轮廓</option><option value="hole">带内孔轮廓</option><option value="two">两个轮廓</option></select></div>
+          <textarea id="instruction" name="text" rows="4" spellcheck="false" maxlength="2000" required>create one circular profile on the selected support face and extrude it</textarea>
+          <p class="instruction-note">当前模型使用已有英文词表；可从上方选择指令示例。</p>
+          <button class="primary-button" id="run" type="submit" disabled><span id="run-label">开始推理</span><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="form-error" id="form-error" role="alert" hidden></div>
+          <div class="form-footnote"><i></i>每次执行一步编辑，输入文件会保留。</div>
+        </form>
+      </section>
+
+      <div class="output-column">
+        <section class="viewer-panel" aria-labelledby="viewer-title">
+          <div class="viewer-heading"><div><span class="viewer-eyebrow">GEOMETRY VIEW</span><h2 id="viewer-title">几何与结果预览</h2></div><div class="viewer-tools"><button id="reset-view" title="重置视角" aria-label="重置三维视角">↺</button><button id="fullscreen" title="全屏预览" aria-label="全屏预览">⤢</button></div></div>
+          <div class="view-tabs" role="group" aria-label="选择预览内容"><button data-view="compare" class="active">对照视图</button><button data-view="current">当前 CAD</button><button data-view="target">目标点云</button><button data-view="result" id="result-tab" disabled>输出 CAD</button></div>
+          <div class="canvas-wrap"><canvas id="geometry" tabindex="0" aria-label="三维几何预览，拖动旋转，滚轮缩放"></canvas><div class="empty-state" id="empty-state"><svg viewBox="0 0 100 100" fill="none"><path d="m50 10 35 20v40L50 90 15 70V30l35-20Z" stroke="currentColor" stroke-width="1"/><path d="m15 30 35 20 35-20M50 50v40m-17-70 35 20v40M15 50l35 20 35-20" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/><circle cx="50" cy="50" r="4" fill="currentColor"/></svg><strong id="empty-title">等待输入几何</strong><span id="empty-message">上传文件并开始推理，或先载入示例</span></div><span class="unit-label">WORLD COORDINATES · mm</span><div class="axis-label"><span>X</span><span>Y</span><span>Z</span></div></div>
+          <div class="viewer-footer"><div class="legend"><span><i class="current-dot"></i>当前 CAD</span><span><i class="target-dot"></i>目标点云</span><span><i class="result-dot"></i>输出 CAD</span></div><span>拖动旋转 <b>·</b> 滚轮缩放</span></div>
+        </section>
+
+        <section class="progress-panel card" aria-live="polite">
+          <div class="progress-heading"><div><span class="status-indicator" id="status-indicator"></span><strong id="status-title">准备就绪</strong><span id="status-detail">请选择三份输入文件</span></div><span id="elapsed"></span></div>
+          <div class="steps"><div data-step="1"><span>1</span>读取几何</div><i></i><div data-step="2"><span>2</span>编码输入</div><i></i><div data-step="3"><span>3</span>预测动作</div><i></i><div data-step="4"><span>4</span>生成 STEP</div></div>
+          <div class="job-error" id="job-error" hidden role="alert"></div>
+        </section>
+
+        <section class="result-panel card" aria-labelledby="result-title">
+          <div class="panel-heading"><h2 id="result-title">预测结果</h2><span class="muted" id="result-state">运行后显示</span></div>
+          <div class="result-stats"><div><span>建模操作</span><strong id="operation">—</strong></div><div><span>拉伸距离 <small>mm</small></span><strong id="distance">—</strong></div><div><span>轮廓数量</span><strong id="profiles">—</strong></div><div><span>实体检查</span><strong id="validity">—</strong></div></div>
+          <div class="downloads"><a id="download-step" class="download-primary disabled" aria-disabled="true">↓ 下载 STEP</a><a id="download-action" class="download-secondary disabled" aria-disabled="true">↓ 下载动作 JSON</a><span id="result-note">输出来自模型预测和实际 CAD 执行</span></div>
+        </section>
+        <div class="bottom-tools"><label for="history">最近任务</label><select id="history"><option value="">暂无运行记录</option></select><details><summary>运行记录</summary><pre id="logs">开始推理后显示运行记录。</pre></details></div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>CAD LAB <b>／</b> 点云驱动的几何编辑</span><span>同一视角与尺度对比 · 预览不改变原始文件</span></footer>
+  </main>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

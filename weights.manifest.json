@@ -1,0 +1,944 @@
+[
+  {
+    "path": "actor/history/LFM/cad_autonomous_real1000_20260917_v1/dry_v1/discrete.pt",
+    "bytes": 43129372,
+    "sha256": "04d8d80f9982c0df5f5225821c778b163ba3f761d9acce5df315c6e17ddd6d7a",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real1000_20260917_v1/dry_v1/final.pt",
+    "bytes": 17870685,
+    "sha256": "64a484f4d7210c687911d5a960dd2a5e85dfa53996c84c9c841191c5a8627445",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real1000_20260917_v1/dry_v1/flow.pt",
+    "bytes": 17870424,
+    "sha256": "2134320d5aa6fd4f167a537ce089943e422ad6e95604fcaebef09aa4950ac184",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real1000_20260917_v1/train_v1/discrete.pt",
+    "bytes": 43129372,
+    "sha256": "3585c8ba0ba2817751fabd0ca14bf7c8fab26890b504d647b8a1bb7ed399b02d",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real1000_20260917_v1/train_v1/final.pt",
+    "bytes": 17870685,
+    "sha256": "c2af52c73f109cd4dcdc8e0281d7cff774704df627219d0ff2e9cb399d7e2468",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real1000_20260917_v1/train_v1/flow.pt",
+    "bytes": 17870424,
+    "sha256": "266a647d9a325b4947356e80ec3be1b4dbb85811f22bf32a3b388c11bfe01a17",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_20260919_v1/dry_v1/discrete.pt",
+    "bytes": 43130553,
+    "sha256": "ba2af5fcfadadec0ad6f417ed46538afe50b605991888366b2edbb11d7da1f8f",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_20260919_v1/dry_v1/final.pt",
+    "bytes": 17871522,
+    "sha256": "ee805f4dba33809ef75935975127c6fb8e9cd8b00317392591ea0d55ef9bc1e4",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_20260919_v1/dry_v1/flow.pt",
+    "bytes": 17871261,
+    "sha256": "b5db47a6a30d686cac170fde32ebb756aea69968f0bc4a7875c966ee3f438232",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_20260919_v1/train_v1/discrete.pt",
+    "bytes": 43130553,
+    "sha256": "21093e491e833d3969181bf6b2302ae212335281d4f4d49e2ced18491f4a4cbd",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_20260919_v1/train_v1/final.pt",
+    "bytes": 17871522,
+    "sha256": "9f9a7795d1683ee3ecf49c02dbcb3fb87ffa40ab028cb98a3c3a53a411bee5d4",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_20260919_v1/train_v1/flow.pt",
+    "bytes": 17871261,
+    "sha256": "acd8433bc45c66dd6db68da3e0114215d73613f9720429669c626c9538e64d56",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_bs16_lr0p0006_20260919_v1/dry_v1/discrete.pt",
+    "bytes": 43131001,
+    "sha256": "a1088ac5f81b0967c9d439fcc67d731cfb4bb7a2503265e8ad467845dfe115a2",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_bs16_lr0p0006_20260919_v1/dry_v1/final.pt",
+    "bytes": 17871970,
+    "sha256": "8e42870ff38241d7aab8b94149736c5efcf2f94217fcd514548189f8e25dc1be",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_bs16_lr0p0006_20260919_v1/dry_v1/flow.pt",
+    "bytes": 17871709,
+    "sha256": "c221fc770230912a4ee7082ec5545cc03532965c1502bf65b98b61ad493c21b2",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_bs16_lr0p0006_20260919_v1/train_v1/discrete.pt",
+    "bytes": 43131001,
+    "sha256": "69f3e89017ee9ed23151a27da7561a12fe4bfadb7ad10e374eff2ec911353a92",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_bs16_lr0p0006_20260919_v1/train_v1/final.pt",
+    "bytes": 17871970,
+    "sha256": "96526a1b7bf461528c144791d2fbac5bb3076a986e148311bc293502478b8cc5",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real128_bs16_lr0p0006_20260919_v1/train_v1/flow.pt",
+    "bytes": 17871709,
+    "sha256": "6ec6fdec55d22bb539d02d0a32eca6202aa3c621e7789372cf8303c4f8a83ae9",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real512_20260920_v1/dry_cpu/discrete.pt",
+    "bytes": 43120267,
+    "sha256": "53d74690b7a6f4f66d11fd5ef0522f127f303694dbaad23b48fd6c04ac06964b",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real512_20260920_v1/dry_cpu/final.pt",
+    "bytes": 17867844,
+    "sha256": "a50e78d46eb83d0d239957d98a755f6326237445419ee680736272173a9d515a",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real512_20260920_v1/dry_cpu/flow.pt",
+    "bytes": 17867583,
+    "sha256": "162a81b23f8064f61e9fc2f270300d50a5a4c36dde2312c2435d7db3092457c1",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real512_20260920_v1/train_v1/discrete.pt",
+    "bytes": 43131961,
+    "sha256": "9480f409afc40acde7e6ef8b1bf124b7314b370502eaa71c584f824fbef8b8cb",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real512_20260920_v1/train_v1/final.pt",
+    "bytes": 17872866,
+    "sha256": "ffc5b5707039b97f9927d96bc00ba5f9c534b2c2f4caae702d891c5fc4e9f5ee",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real512_20260920_v1/train_v1/flow.pt",
+    "bytes": 17872605,
+    "sha256": "0d797e76bdf1856c44b47be6399b20cf4396b7c6684c6de91f8c8c86d8ff16f7",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real512_language_fixed_20260923_v1/train_v1/discrete.pt",
+    "bytes": 46820409,
+    "sha256": "151478d10258a346a1ceef52768ca5df4cc91207af58e4221f250ab73fe6f15f",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real512_language_fixed_20260923_v1/train_v1/final.pt",
+    "bytes": 19103522,
+    "sha256": "de213053b76a78d3fdc0a4dc0465351406cfdff8413bc1f6ed7998d924e3f689",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_real512_language_fixed_20260923_v1/train_v1/flow.pt",
+    "bytes": 19103245,
+    "sha256": "1e7bd8e78d4d3d4de2fb2b3366d9ab6d5e592fbc9af09578aa99a1babd7cfae9",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_20260916_v1/dry_v1/discrete.pt",
+    "bytes": 43129529,
+    "sha256": "4d7fc37946d827a0c7b40c8e61bb1d48901dee1ac8b4e3d5e96b171b54cae4c2",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_20260916_v1/dry_v1/final.pt",
+    "bytes": 17870434,
+    "sha256": "5da356a845680420d42727215c978305dcca5b5007b2996457cf6deb1eac2c61",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_20260916_v1/dry_v1/flow.pt",
+    "bytes": 17870173,
+    "sha256": "7b7c761466e5d1a2a7b4db9c0412aafcbb15d1c3cfbf4a19227775361c312fec",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_20260916_v1/train_v1/discrete.pt",
+    "bytes": 43129529,
+    "sha256": "40e1e691ace54a153dfdb06c2583bc2e83eb8d5cd2b66284f8e14a1aaa726e41",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_20260916_v1/train_v1/final.pt",
+    "bytes": 17870434,
+    "sha256": "63bbed79af2caa3f20a4165d9152b2c967b346365b014abd3522274dc0aca496",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_20260916_v1/train_v1/flow.pt",
+    "bytes": 17870173,
+    "sha256": "23d832ccd61143b21a3e129b2b7364f1aa9765a373a62e8af83259751f5c4fcc",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_20260922_v1/train_language_v1/discrete.pt",
+    "bytes": 46828985,
+    "sha256": "ed32e34fcb1980d4b5ab45f1907e98ffb73de4754b18682191234412472eab9b",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_20260922_v1/train_language_v1/final.pt",
+    "bytes": 19105890,
+    "sha256": "75a1243f8fef1e099e7cc8b92e2049d2a051d3596fe6295e07c5668081d66db8",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_20260922_v1/train_language_v1/flow.pt",
+    "bytes": 19105613,
+    "sha256": "422fb17695e718aa5ca8f9fc8199e9a9baf525a2546b5483d8d5c7e87f1835e4",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_free_20260923_v1/dry_cpu/discrete.pt",
+    "bytes": 47106443,
+    "sha256": "5f5759bad943f5553cf92a408c9972caa7802d2187be0992152d5134defdf203",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_free_20260923_v1/dry_cpu/final.pt",
+    "bytes": 19198820,
+    "sha256": "c2c094ee60b89dd75489e7cf91f739ffff567d09923f3719a6aa27d77b1ff3d9",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_free_20260923_v1/dry_cpu/flow.pt",
+    "bytes": 19198543,
+    "sha256": "0dd2b713062e56225b65cfac5a960c1f85dca58cd7fb9062ddaffbfd93405480",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_free_20260923_v1/train_free_v1/discrete.pt",
+    "bytes": 47106443,
+    "sha256": "d76e1d7b651342d8610500bbb718ecd68909f6b25ec0a702f8a6c7fd723e8cae",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_free_20260923_v1/train_free_v1/final.pt",
+    "bytes": 19198820,
+    "sha256": "8173bd7394ec6f3abd5147eab7cc01e3224ebfc6ae5151f04a50e7a3c621a542",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_free_20260923_v1/train_free_v1/flow.pt",
+    "bytes": 19198543,
+    "sha256": "62cfcbd91640bf3fd95b7e22d284dcc86a032cdefe161e421ded0df6006b2fd5",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_free_20260923_v2/train_free_v1/discrete.pt",
+    "bytes": 47087947,
+    "sha256": "e6f18afe32808638cd035c397f9e2f633ed602ff9532098aef40876feb6c407b",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_free_20260923_v2/train_free_v1/final.pt",
+    "bytes": 19192612,
+    "sha256": "60c76a03a205c8b338634aa03dce230a29c3b97019dda7c4d1be852eb7021ef1",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM/cad_autonomous_train32_language_free_20260923_v2/train_free_v1/flow.pt",
+    "bytes": 19192335,
+    "sha256": "4e733ba56c4dd9367b86ab12b5da41be4821844848a7f3a1fb5223ce46e02d52",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/pre_adaptation/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "f675d4d81686a4b3e92ab8222bf344ace655f7d765394947709abad475437c21",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/pre_adaptation/final.pt",
+    "bytes": 19119650,
+    "sha256": "7cc0e6f9af172a0cc307f442721a4541844d5493a9be0702ef325e5e4ea9f4e6",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/pre_adaptation/flow.pt",
+    "bytes": 19119373,
+    "sha256": "ebd8783ce888db652bceae06c684a9726cb298c2911d892b6d2dfb648afc8461",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/round01_train/discrete.pt",
+    "bytes": 46855772,
+    "sha256": "9839711a3ad6f1bdca9451facc5a31991f8b4b4736ae0e872e92b819a57f227a",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/round01_train/final.pt",
+    "bytes": 19119373,
+    "sha256": "2f826547651bb7349b5f0608fccd30ba40f8c79e2369623c8ebf494b5bb20301",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/round01_train/flow.pt",
+    "bytes": 19119096,
+    "sha256": "4553f11564e97ca1123363068077bea2b670d14c18fda4a0f983d5992ac0d653",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/round02_train/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "f10d953291c5cd6b17492dc4b71c932e7c79da2e44855d6475962fea08a498e6",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/round02_train/final.pt",
+    "bytes": 19119650,
+    "sha256": "223fa876ca423df6238942d92ed21abce4b15f41ad1c4247a6a5ee9cc3637ce2",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/round02_train/flow.pt",
+    "bytes": 19119373,
+    "sha256": "3a4fbbd915c73895f2014b10258f01ed3aeba6c1842f3e4c9a70c235748d4aa3",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/round03_train/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "d00be75cd2e2878eb5a4751cf75edf7ed04241ff96e12fb0788a8ad9c0dcb3a9",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/round03_train/final.pt",
+    "bytes": 19119650,
+    "sha256": "6bc1551060dbbd32d0493d31fc67e705de8b0d2a4a84033a4cb382b55de128d9",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_20261016_v1/round03_train/flow.pt",
+    "bytes": 19119373,
+    "sha256": "fecb8cff784a52061764af7e9e1c8f51f2877a5297325ee4f6822408c5b8b225",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v1/pre_adaptation/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "6b566ec605be5049ab31f58b024221e12d998e5371d62e5216dfbc1562584d59",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v1/pre_adaptation/final.pt",
+    "bytes": 19119650,
+    "sha256": "0afed0db880b19adc59c09618f2a86c4ba280fa5110899ed293f954c1df47957",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v1/pre_adaptation/flow.pt",
+    "bytes": 19119373,
+    "sha256": "588b9dc5368454ee94748d8642b3b7dbff25ceae573865e639bbbb29abf7df66",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v1/round01_train/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "595b722d24830523650fe90457359393dc4288513fb85a933feebd5553954b5e",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v1/round01_train/final.pt",
+    "bytes": 19119650,
+    "sha256": "bf36a93245c3e2b9eeeb7fac68017595fb3769a35f3da949fa486bf13ed0fa05",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v1/round01_train/flow.pt",
+    "bytes": 19119373,
+    "sha256": "e4576e3371ddb37575d926e15e15aee53ff0dd60997ba6c66d06570b3c2a7b3a",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v2/pre_adaptation/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "78f03c4e74ff572f5ab48b11e693380a50fd9fe2e5402a3da5e8d90fce00bc04",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v2/pre_adaptation/final.pt",
+    "bytes": 19119650,
+    "sha256": "2aaf4908191b53e67f98b496200772919227d14363b10467ba5e29695d13b062",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v2/pre_adaptation/flow.pt",
+    "bytes": 19119373,
+    "sha256": "8e49f70c254d8b224df5a95cc7aa4ce5131d06acdfd5347753673a1867b35ac1",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v2/round01_train/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "470c4941dd32387c99a1735064a2bbefbbe7e2fd7e14ae27705458930cd39072",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v2/round01_train/final.pt",
+    "bytes": 19119650,
+    "sha256": "5450e510973438c15a5b7665799397690f83f05e58307d7c367bb510c0b6e93f",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v2/round01_train/flow.pt",
+    "bytes": 19119373,
+    "sha256": "a010306855fbaa7a825c1ecb5347bd5090f2fcefb42f56a8ec609eade02f966b",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v3/pre_adaptation/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "c4b12866e215f3166d4dcb17c5dfc9092b0b826b19219f93582fc80f252ee145",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v3/pre_adaptation/final.pt",
+    "bytes": 19119650,
+    "sha256": "2025e795b2b561f494317f72f66d479c189544dc1ed8d49529345c5e78115fb4",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v3/pre_adaptation/flow.pt",
+    "bytes": 19119373,
+    "sha256": "f9b0cf41dec21b061b57fb4652d843ce899ee0114fa9452bbf96d1f5f1da59df",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v3/round01_train/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "f958a4cb55a8327035df5b0c1a3389bd63ea05027e69233afc048378ff0b81fd",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v3/round01_train/final.pt",
+    "bytes": 19119650,
+    "sha256": "4b683376ba57c80b5a6ff6e7c9f5c04dfa6fe57eb5f36045a7c7eb2c50d7978c",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v3/round01_train/flow.pt",
+    "bytes": 19119373,
+    "sha256": "19896e0ab6c3c1af17b3e8b10481a9943c34414f48f0213e3a3eec8bfc139f93",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/pre_adaptation/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "26f20bae6d67c81d59f75756bb36aa681df4dd62a7c7f7ba105d5d769d5fc45c",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/pre_adaptation/final.pt",
+    "bytes": 19119650,
+    "sha256": "335b0086f956d4248b595716f0b9acea03d8d7c23455a6ade1563feb6faf47c3",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/pre_adaptation/flow.pt",
+    "bytes": 19119373,
+    "sha256": "76eaf397541b033561d431da7ee336d1f0674cb60e06c29eb5f6dbe3d566c98a",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/round01_train/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "f32a63d46305980b7d2cd3fed1ca90976465bca044fb95d188a1bfe82f95ad2d",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/round01_train/final.pt",
+    "bytes": 19119650,
+    "sha256": "cc40d2856127dc89c51809b076f7d2e9f644ba53494ef97e8df269ba55578903",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/round01_train/flow.pt",
+    "bytes": 19119373,
+    "sha256": "cfbe330217d74c2602d068d507e12ed55e493863d5a0f431d57f6abb58e684e5",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/round02_train/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "65c506bfcc1348a8bfc01822f4b51f240a556de83e9bb76e7f554353e96bb8e6",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/round02_train/final.pt",
+    "bytes": 19119650,
+    "sha256": "4e90eedac68371c89654bf97bfdfdaa6e0c7caf89a8acb10f1a709d9c72faa80",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/round02_train/flow.pt",
+    "bytes": 19119373,
+    "sha256": "8954f5ea006bb20e20027bc6a39a688cbfa9d0d959f41437292d8ea00dbd8c09",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/round03_train/discrete.pt",
+    "bytes": 46856505,
+    "sha256": "7b4f9428bebf35f1819460a73bf62f7ebf40cc7da1f39f03ba77b81c11c6a6ea",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/round03_train/final.pt",
+    "bytes": 19119650,
+    "sha256": "0fdbc2ac742cc38d683220ea0726f3f8b65d1fdae58b476485b227c30f891107",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fiveview_dagger3_dualgpu_smoke_20261016_v4/round03_train/flow.pt",
+    "bytes": 19119373,
+    "sha256": "9a4d402bc84bc887818c62676d19852e1bd791a9e822cb3bd7a71a1af6e4b707",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion3601877_multistep_supervised_from_zero2cad11603_20261012_smoke_v1/discrete.pt",
+    "bytes": 46853980,
+    "sha256": "e90cceab6b04d301edd4a02f7c85efcc1eccf67322c36a6f73229dd722b8d78e",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion3601877_multistep_supervised_from_zero2cad11603_20261012_smoke_v1/final.pt",
+    "bytes": 19117581,
+    "sha256": "2cd6695f4533dfbb4db2f42b510d4570a44f098b2f3dd3b565216247780066ef",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion3601877_multistep_supervised_from_zero2cad11603_20261012_smoke_v1/flow.pt",
+    "bytes": 19117304,
+    "sha256": "52d4fcbb9c6bd1682b6cbd8d673d945bc55474c821a145207fac116457408e72",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion3601877_multistep_supervised_from_zero2cad11603_20261012_v1/discrete.pt",
+    "bytes": 46853980,
+    "sha256": "99c6407030a72b7e18b114dd722ca7add137b94be4641e77c22550c8229233a7",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion3601877_multistep_supervised_from_zero2cad11603_20261012_v1/final.pt",
+    "bytes": 19117581,
+    "sha256": "ba5195f3b5b4c29523d955ec128cae7dfc0af7bf782c47e85b177aaa1c7b1866",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion3601877_multistep_supervised_from_zero2cad11603_20261012_v1/flow.pt",
+    "bytes": 19117304,
+    "sha256": "94e5971e82ef52b780aa94495e179e1beaca6bf763a689189b1792ab21d06631",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_native_multistep_20261005_v1/smoke_dry2_2/discrete.pt",
+    "bytes": 46823673,
+    "sha256": "f0c60c374b2eed18512481cf524176c93e2824273a7623f75c739c51dbb00884",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_native_multistep_20261005_v1/smoke_dry2_2/final.pt",
+    "bytes": 19106786,
+    "sha256": "0c75bab0128e9e9ddfb1b2dc942136c372a6fb9a9790c8ec9e769a99a73807e3",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_native_multistep_20261005_v1/smoke_dry2_2/flow.pt",
+    "bytes": 19106509,
+    "sha256": "418fb4a9da8138d4349b61aa51fad8055f3a3db5312a6795b262fbc20a9d34d4",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_native_multistep_all_20261006_v1/cache_sharded_aligned_zero2cad31_v1/train_smoke8x3_2plus2_from_zero2cad_v1/final.pt",
+    "bytes": 19117858,
+    "sha256": "4b497a955b11b7ab2478faed37214a839397a53b1306603756cf3f741322edb1",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_native_multistep_all_20261006_v1/cache_sharded_aligned_zero2cad31_v1/train_smoke8x3_2plus2_v1/final.pt",
+    "bytes": 19117858,
+    "sha256": "b5a0bd92e7bc79e0b4cf701e87e195573ffc8e2e10ee494dd76b1407de394e8b",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_native_multistep_all_20261006_v1/dagger_current_actor_strict_smoke32_20261008_v4/train_smoke_2plus2_v2/final.pt",
+    "bytes": 19107554,
+    "sha256": "f2c1b910cd8d2cd1bc2bbc78db050dd810493babb26d16bbbfacc7d5f5607f35",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_stage3_dagger_i01_train_full2051_20261013_v2/discrete.pt",
+    "bytes": 46854713,
+    "sha256": "36eff4c771a3093bdd064abc1e5d31ff32695b5d8e21da1a2f6229c727993991",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_stage3_dagger_i01_train_full2051_20261013_v2/flow.pt",
+    "bytes": 19117581,
+    "sha256": "3b305bf907e0e7a91702c0b57c61b9e59cbfd23433b29b3c3a59ae6c18e2986f",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_stage3_dagger_i01_train_smoke29_20261012_v1/discrete.pt",
+    "bytes": 46853980,
+    "sha256": "1f369acb0914ece80d8aeaf773de20d5eba87e6314b1c11d3f01c9854c5b09c4",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_stage3_dagger_i01_train_smoke29_20261012_v1/final.pt",
+    "bytes": 19117581,
+    "sha256": "8a7c2f28547187194e304aaa6168e5efbee94c3ccbcf6168ff34e3326ad5eee1",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_fusion360_stage3_dagger_i01_train_smoke29_20261012_v1/flow.pt",
+    "bytes": 19117304,
+    "sha256": "640cfe91a477302c0cd140fedbb07d6de6126fbb68c8c6bbe8ead440c4f9c4c4",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dagger_i01_finetune_v1/discrete.pt",
+    "bytes": 46822009,
+    "sha256": "f4b382c8384104b0530f78646f188b08a2ce9a754be69b1a3e356b5d90ebc03d",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dagger_i01_finetune_v1/final.pt",
+    "bytes": 19105122,
+    "sha256": "b776fdc363eae91d731b39b132c7c39033d3ad9eee7aa4420d23ce25386e39d7",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dagger_i01_finetune_v1/flow.pt",
+    "bytes": 19104845,
+    "sha256": "3adf9cdba384bfc530fe98df5f950405b25f87aa294eb5324b481d9a4e74d3bc",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dagger_i01_frame_finetune_v2/discrete.pt",
+    "bytes": 46822009,
+    "sha256": "d2ebb7c95228404846b9fd302a7d3020d02795cfeeb64d33a96d8756a2d0cc8d",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dagger_i01_frame_finetune_v2/final.pt",
+    "bytes": 19105122,
+    "sha256": "2440b7aa46562757531a2bd3ec6ad993f8c993a07805eb408c60df9c96faae7b",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dagger_i01_frame_finetune_v2/flow.pt",
+    "bytes": 19104845,
+    "sha256": "b3c6b6051cf2fab53c8db6eeca47fd2439678e7610cb4921bbefde6da639784c",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dagger_i01_train_smoke2_v1/discrete.pt",
+    "bytes": 46822009,
+    "sha256": "02d259d94df5f1f85b4798b84a663685909876ddf9e4e0cbd0c79aaf7cfad618",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dagger_i01_train_smoke2_v1/final.pt",
+    "bytes": 19105122,
+    "sha256": "d41bcc6299f2bebafca1162e36f2bbaabe4dcb6e323f42bb19bc2b4943a2a643",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dagger_i01_train_smoke2_v1/flow.pt",
+    "bytes": 19104845,
+    "sha256": "3f4bab530eca88326bd9cd1ebd2c97faca95928cd25cba0d63a83007f3e58b36",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dry_train_v2/discrete.pt",
+    "bytes": 46820956,
+    "sha256": "672eabf6a3822cc0d6390d0cb4128c03bf4c446e4dcb034e65809d31b5148a4e",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dry_train_v2/final.pt",
+    "bytes": 19104525,
+    "sha256": "dfb9f88d8fa2bac7afe94a28de8b111fae37841cf04bccfb7eeee3a0e0c3c42b",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/dry_train_v2/flow.pt",
+    "bytes": 19104248,
+    "sha256": "9ca2412626c33c48c0e8f0ada9bb11cdd6cf7804ec495fdd401a3ce9450b9d9e",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/finetune_v1/discrete.pt",
+    "bytes": 46820956,
+    "sha256": "c5fbe379a6c75ba824a028f6125c0d331cd40e83bbfb36e23328cb46c2c29f6e",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/finetune_v1/final.pt",
+    "bytes": 19104525,
+    "sha256": "c34be8f8cd9d7a5052b57c4fb6db668a97d79fa6c0135adea08861545b58701a",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/finetune_v1/flow.pt",
+    "bytes": 19104248,
+    "sha256": "9217f6dde97383ca0b09941c2a55239f6f88592abbb1ac5b7937767956e6dbd0",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/three_step82_focus_finetune_v1/discrete.pt",
+    "bytes": 46820799,
+    "sha256": "06e22bbbeed81ea65eb7420eed025ecb80e0f5111aa737324fe578d4a1b32202",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/three_step82_focus_finetune_v1/final.pt",
+    "bytes": 19104760,
+    "sha256": "55a349afd4aed2f1a2a3d4b0e67e03e2f1018246647be9a1bb30523428bd1bc0",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/three_step82_focus_finetune_v1/flow.pt",
+    "bytes": 19104483,
+    "sha256": "6d2328b792d31dd60f3a38f0ba6603735b0a0e28db7c6de77a44a059ca35b4cf",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/three_step82_focus_smoke_v2/discrete.pt",
+    "bytes": 46820799,
+    "sha256": "c3f2503ce0b962f0b936397cbb9cd49cd16f2b9fda0070f7b62a57739bbcc597",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/three_step82_focus_smoke_v2/final.pt",
+    "bytes": 19104760,
+    "sha256": "451664eb77be6900c2cbf10c7c20dbb8a3f3b0645eafad8b42090266c76348a7",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_multistep500_seen_memorization_20260927_v1/three_step82_focus_smoke_v2/flow.pt",
+    "bytes": 19104483,
+    "sha256": "164f036d0aa84a4be547738d4e75ffaad58a02a86239a7668c5ae46e80386a2a",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_real10000_language_fixed_single_step_20260924_v1/dry_v1/discrete.pt",
+    "bytes": 46819129,
+    "sha256": "5110c23f762faecdb429c974baa23146422d2be7711befb173214ac3146a5370",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_real10000_language_fixed_single_step_20260924_v1/dry_v1/final.pt",
+    "bytes": 19103778,
+    "sha256": "85ba8d77d7417a84b0081ef9db9c9efeae7cbdd863703489990df03f70e8d45e",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_real10000_language_fixed_single_step_20260924_v1/dry_v1/flow.pt",
+    "bytes": 19103501,
+    "sha256": "e01c71e9e9990a0481e3df33a4eeb1e25540090f81c417a21d10ee94fa6cc3d6",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_real10000_language_fixed_single_step_20260924_v1/train_v1/discrete.pt",
+    "bytes": 46821497,
+    "sha256": "91e975aeff914706d3887625da77ca46588060c6154c0647732c08b4a447f456",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_real10000_language_fixed_single_step_20260924_v1/train_v1/final.pt",
+    "bytes": 19104546,
+    "sha256": "f16a0aeb1848576fb3dade13e34821d3b8b2e58db28c12845b499dd4efd3dafa",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_real10000_language_fixed_single_step_20260924_v1/train_v1/flow.pt",
+    "bytes": 19104269,
+    "sha256": "800704d85d74e4eda5c72aaf2ab77c85f59271fb5779d173e6fd741f18ada38a",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad11603_trainfit_single_step_20261011_smoke_v1/discrete.pt",
+    "bytes": 46853247,
+    "sha256": "b1f3eacf6278bebbd231be60d1ca5785d6271e774743574e7fc6daa6f03cb7c2",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad11603_trainfit_single_step_20261011_smoke_v1/final.pt",
+    "bytes": 19117304,
+    "sha256": "9003945d5c18ac7ea58980a26c6267f012a0ba4b0c0af36f9c8815e353d024ad",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad11603_trainfit_single_step_20261011_smoke_v1/flow.pt",
+    "bytes": 19117027,
+    "sha256": "9f63b9cf6c87485c17e44e2a4d0fa0258de489c0e6e1bfc870ac68b0ed101a4b",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad11603_trainfit_single_step_20261011_v2/discrete.pt",
+    "bytes": 46853247,
+    "sha256": "fd048215777926d5b497b00c6522d71c97ea1472bc60d1f94176373f0b76d44e",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad11603_trainfit_single_step_20261011_v2/final.pt",
+    "bytes": 19117304,
+    "sha256": "1b8b18271057d5260d9b1433f694da4f028bbd43b39adf3ade56f7f14eb5819c",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad11603_trainfit_single_step_20261011_v2/flow.pt",
+    "bytes": 19117027,
+    "sha256": "543141d46241fd5ed8d889e0b7adb0815066a4fcf0a7aec9352b44a2b2c5c786",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad_full_single_step_20261005_v3/cache_tensorized_full_v1/train_smoke8x4_2plus2_v1/final.pt",
+    "bytes": 19117858,
+    "sha256": "c34f934ad6488239de2f3f45278b3e1b8eb3017c91ce11a3e8753c0cc9f72fed",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad_full_single_step_20261005_v3/dry32_v1/discrete.pt",
+    "bytes": 46853369,
+    "sha256": "1f77c3226137278121d3a1dc2b0f3939683642b5e5bc5d6c7116759d3e85b087",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad_full_single_step_20261005_v3/dry32_v1/final.pt",
+    "bytes": 19116514,
+    "sha256": "e856daebbf8d7ac835abbcf34390bfb662627e4038144cb5a55bf1972b55e703",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad_full_single_step_20261005_v3/dry32_v1/flow.pt",
+    "bytes": 19116237,
+    "sha256": "1f04db129fbb943bda27a992b17f91003032601cbb873c8a8ed40d339498dc82",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad_full_single_step_20261005_v3/smoke512_train_v1/discrete.pt",
+    "bytes": 46853369,
+    "sha256": "0b9869f3dcf94e709254f5ea6ee5a874c09a48933cbf9467392c8bfb2403bb43",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad_full_single_step_20261005_v3/smoke512_train_v1/final.pt",
+    "bytes": 19116514,
+    "sha256": "55554de799a0c83572e713dcb20d603842de11bfb6a932d6e2d3fada21849e08",
+    "required": false
+  },
+  {
+    "path": "actor/history/LFM_data/cad_autonomous_zero2cad_full_single_step_20261005_v3/smoke512_train_v1/flow.pt",
+    "bytes": 19116237,
+    "sha256": "22582b47c05964aa3bc7a2c3aaaa6ccf54781a159ea24a648f77b6617f83e7b4",
+    "required": false
+  },
+  {
+    "path": "actor/paper-main.pt",
+    "bytes": 19117858,
+    "sha256": "13d2cf73ed77648664c883ae4eb5dd51ba6a131a4e153b6fe70826f085c3c31f",
+    "required": true
+  },
+  {
+    "path": "frontend-ablation/A/best.pt",
+    "bytes": 384580982,
+    "sha256": "ebbfc4545e600b3650fc9254e6bf6cb4dcba5c29d944992797b00b7874ef8c6c",
+    "required": false
+  },
+  {
+    "path": "frontend-ablation/B/best.pt",
+    "bytes": 384580982,
+    "sha256": "ccffe2d1fc25f61c5e273490bf978112d296f36155a95243d2ac1781c920ae77",
+    "required": false
+  },
+  {
+    "path": "frontend-ablation/D/best.pt",
+    "bytes": 892803438,
+    "sha256": "8c6d34668b3e0dbdc74b694fa7b5f465793757cb6f029bed22ce86435caf42e7",
+    "required": false
+  },
+  {
+    "path": "frontend-ablation/E/best.pt",
+    "bytes": 922183366,
+    "sha256": "f7e5bf76d9c385e92d728da8724ca638263b6cdc92f21c68b92ba25b5dcfee6e",
+    "required": false
+  },
+  {
+    "path": "frontend-contract/admission.json",
+    "bytes": 2040,
+    "sha256": "8b4de1f519574b4a281023abc1c6a41788834b18ffcdc26a308603e16594f32d",
+    "required": true
+  },
+  {
+    "path": "frontend-contract/config_resolved.json",
+    "bytes": 9899,
+    "sha256": "e2e599ecffc1b42211b61b59ac4e9466c66c55367dcdf26041b75c923480ca0f",
+    "required": true
+  },
+  {
+    "path": "frontend-contract/parent_pointercad_brep_index.json",
+    "bytes": 119919,
+    "sha256": "6785c10a61ac630509543592e214952243f007314a14c68fc495e16d44f89d89",
+    "required": true
+  },
+  {
+    "path": "frontend-contract/subset.json",
+    "bytes": 5252,
+    "sha256": "db48b63a425c3154d1db952b4dcc12bd024fb5a889379025c4980f163383adef",
+    "required": true
+  },
+  {
+    "path": "frontend-contract/vocab.json",
+    "bytes": 502,
+    "sha256": "cc82ccc4ebe5d07056dc07bbef7b5687d0a978b926ce0c4bb3ad2b8910b93ae8",
+    "required": true
+  },
+  {
+    "path": "r20-c/best.pt",
+    "bytes": 807937718,
+    "sha256": "c1feb12c647edf071db362c8a6ec03cf1a3bd905426405e5441bddaa1da4d1d8",
+    "required": true
+  },
+  {
+    "path": "sonata/config.json",
+    "bytes": 1026,
+    "sha256": "666331ec3c0b55ca8e8011e09fb7eaad52d9b995db00f639bfe7746d699c8923",
+    "required": true
+  },
+  {
+    "path": "sonata/sonata.pth",
+    "bytes": 434008287,
+    "sha256": "c5ced5acdae30d1c469713398073a866e25e6e414e23feed5dc025373657ac50",
+    "required": true
+  }
+]

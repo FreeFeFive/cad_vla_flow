@@ -31,11 +31,9 @@ from minimal_cad.probe_inputs import rebuild_rollout_observation
 from tools.prepare_autonomous_cache import REMOVED_FEATURES
 
 
-DEFAULT_FREECAD = "/usr/lib/freecad/bin/freecadcmd-python3"
-DEFAULT_BUILDER = (
-    ROOT.parent / "CAD-VLA-FLOW-ONLINE-RL-R23-QCRIT-HOTFIX3-20260911"
-    / "tools/build_pointercad_brep_cache.py"
-)
+from minimal_cad.runtime import FRONTEND_ASSETS, freecad_command
+DEFAULT_FREECAD = str(freecad_command())
+DEFAULT_BUILDER = ROOT / "vendor/r23/tools/build_pointercad_brep_cache.py"
 MAX_ROLLOUT_STEPS = 64
 
 
@@ -107,7 +105,12 @@ def load_frontend(device: torch.device):
     from cad_foundation.vla.point_delta_dataset import FusionPointDeltaVocabulary
 
     config = json.loads(DEFAULT_CONFIG.read_text(encoding="utf-8"))
-    receipt = json.loads(Path(config["data"]["smoke_subset_receipt"]).read_text(encoding="utf-8"))
+    receipt = json.loads((FRONTEND_ASSETS / "subset.json").read_text(encoding="utf-8"))
+    receipt["cache_indices"]["pointercad_brep_index"]["source_path"] = str(
+        FRONTEND_ASSETS / "parent_pointercad_brep_index.json"
+    )
+    config["paths"]["vocab"] = str(FRONTEND_ASSETS / "vocab.json")
+    config["data"]["canonical_dataset_admission"] = str(FRONTEND_ASSETS / "admission.json")
     vocab = FusionPointDeltaVocabulary.load(Path(config["paths"]["vocab"]))
     return load_frozen_c(DEFAULT_CHECKPOINT, config, receipt, vocab, device)
 

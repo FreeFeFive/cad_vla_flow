@@ -19,7 +19,7 @@ from minimal_cad.multiview_pipeline import combine_cache_indexes, verify_samplin
 
 RUNS = Path("/data1/LFM_data/cad_vla_flow_runs")
 NATIVE = RUNS / "cad_autonomous_fusion360_native_multistep_all_20261006_v1"
-BUILDER = Path("/home/amax/LFM/CAD-VLA-FLOW-ONLINE-RL-R23-QCRIT-HOTFIX3-20260911/tools/build_pointercad_brep_cache.py")
+BUILDER = ROOT / "vendor/r23/tools/build_pointercad_brep_cache.py"
 
 
 def arguments():
@@ -185,8 +185,8 @@ class Pipeline:
             "external_source_sha256": {
                 str(path): digest(path) for path in (
                     BUILDER,
-                    Path("/home/amax/LFM/cad_foundation/kernel/freecad_renderer.py"),
-                    Path("/home/amax/LFM/cad_foundation/vla/point_delta_dataset.py"),
+                    ROOT / "vendor/cad_foundation/kernel/freecad_renderer.py",
+                    ROOT / "vendor/cad_foundation/vla/point_delta_dataset.py",
                     *sorted((BUILDER.parents[1] / "src/cad_vla_flow").glob("*.py")),
                 ) if path.is_file()
             },

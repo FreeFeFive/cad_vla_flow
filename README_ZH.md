@@ -1,5 +1,9 @@
 # 独立自主决策版本 v3
 
+2026-11-24 新增[网页上传与三维推理界面](WEB_INFERENCE_ZH.md)：运行 `bash run_inference_web.sh`，通过浏览器上传输入、填写指令、查看三维对照和下载 STEP。默认地址 http://127.0.0.1:8780。
+
+2026-11-24 新增[论文主模型完整推理入口](INFERENCE_PAPER_ZH.md)：输入当前 STEP、当前点云、目标点云和文本，重新计算冻结前端特征，输出下一步动作及执行后的 STEP。入口为 `run_inference.sh`，默认使用 2026-10-13 论文主实验权重，无需目标 STEP 或训练缓存。
+
 2026-09-19 新增 [128 条真实数据对照说明](EXPERIMENT_REAL128_ZH.md)：train112/val16，与原大实验按相同案例比较，入口为 `run_scale128.sh`。最新结果以各运行目录的实际状态与报告为准。
 
 同日新增用户指定的 [BS16 / LR0.0006 重训对照](EXPERIMENT_REAL128_BS16_ZH.md)，使用同一批128条数据，入口为 `run_scale128.sh bs16-*`。
@@ -10,25 +14,7 @@
 
 这里的“自主”指网络的语义选择不再由规则替换；不表示移除了 CAD 数据结构、数值域或物理合法性约束，也不表示前端参与端到端训练。
 
-## uv 环境和 Git 同步
-
-在仓库根目录运行以下命令。uv 会根据 `.python-version` 选用 Python 3.11，按 `uv.lock` 在本机创建 `.venv`。Linux x86_64 使用与原训练环境一致的 PyTorch 2.4.0 / CUDA 11.8。绘图和 TensorBoard 工具可用 `uv sync --locked --group analysis` 安装。
-
-```bash
-git submodule update --init --recursive
-uv sync --locked
-```
-
-Git 同步项目代码、`.python-version`、`pyproject.toml`、`uv.lock` 和 DeepCAD 的子模块版本。虚拟环境、本地配置、缓存、数据集和权重由各设备分别管理。新设备可以用 `git clone --recurse-submodules <仓库地址>` 获取项目和 DeepCAD，再运行 `uv sync --locked`。
-
-模型和部分测试还会从源码导入 R23 的 `cad_vla_flow` 和 `cad_foundation`。运行测试前，将 R23 的 `src` 和包含 `cad_foundation/` 的父目录加入该设备的 `PYTHONPATH`。本服务器的默认路径已写在测试入口里。
-
-```bash
-# 在其他设备上用实际路径替换以下两个目录
-PYTHONPATH="/path/to/R23/src:/path/to/LFM" bash run_autonomous.sh tests
-```
-
-部分集成测试还需要 FreeCAD、Sonata 和原实验文件。下面的历史训练脚本使用原服务器的 Conda、数据和输出路径。
+跨服务器安装、权重校验、推理和训练入口见 [服务器迁移](PORTABLE_ZH.md)。
 
 ## 从模型决策中移除的规则
 
