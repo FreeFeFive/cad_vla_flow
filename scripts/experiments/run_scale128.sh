@@ -58,5 +58,5 @@ case "${1:-}" in
   bs16-report)
     export CUDA_VISIBLE_DEVICES=''
     exec "$compare_python" tools/scale128_bs16.py report ;;
-  *) echo 'Usage: bash run_scale128.sh prepare|dry|train|cad|report|bs16-prepare|bs16-dry|bs16-train|bs16-cad|bs16-report' >&2; exit 2 ;;
+  *) echo 'Usage: bash scripts/experiments/run_scale128.sh prepare|dry|train|cad|report|bs16-prepare|bs16-dry|bs16-train|bs16-cad|bs16-report' >&2; exit 2 ;;
 esac

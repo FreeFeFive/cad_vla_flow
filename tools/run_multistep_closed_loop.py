@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from minimal_cad.data import (DEFAULT_CHECKPOINT, DEFAULT_CONFIG, configure_legacy,
-                              frozen_features, load_cache, load_frozen_c)
+                              frozen_features, load_cache, load_frozen_c, sample_encoded_indices)
 
 # The installed compatibility package is incomplete. Resolve the provenance-
 # bound local frontend before importing modules that transitively load it.
@@ -32,7 +32,7 @@ from minimal_cad.probe_inputs import rebuild_rollout_observation
 from tools.prepare_autonomous_cache import REMOVED_FEATURES
 
 
-from minimal_cad.runtime import FRONTEND_ASSETS, freecad_command, freecad_environment
+from minimal_cad.runtime import FRONTEND_ASSETS, freecad_command, freecad_environment, gpu_lock_path
 DEFAULT_FREECAD = str(freecad_command())
 DEFAULT_BUILDER = ROOT / "vendor/r23/tools/build_pointercad_brep_cache.py"
 MAX_ROLLOUT_STEPS = 64
@@ -527,7 +527,7 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=False)
 
     with ExitStack() as stack:
-        lock = stack.enter_context(Path(f"/tmp/cad_vla_minimal_gpu{physical_gpu}.lock").open("a"))
+        lock = stack.enter_context(gpu_lock_path(physical_gpu).open("a"))
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         selection = load_external_trajectories(
             json.loads(args.selection.read_text(encoding="utf-8")), args.selection,
@@ -558,6 +558,11 @@ def main() -> None:
                                           num_shards=args.num_shards)
         planned = sum(len(value["rows"]) for value in trajectories)
         model, checkpoint = load_actor(args.checkpoint, cache["spec"], device)
+        post_sonata = cache["spec"].get("post_sonata_sampling")
+        if post_sonata is not None:
+            from cad_foundation.vla.point_delta_dataset import _stable_seed
+
+            torch.set_float32_matmul_precision("highest")
         frontend, frontend_receipt = load_frontend(device)
         config = json.loads(DEFAULT_CONFIG.read_text(encoding="utf-8"))
         admission = Path(config["data"]["canonical_dataset_admission"]).resolve()
@@ -635,8 +640,17 @@ def main() -> None:
                                 template["observation"], row["metadata"], rendered_surface,
                                 current_step, brep, rollout_sample_id=sample_id,
                                 sampling_protocol=base["sampling_protocol"],
+                                full_cloud=post_sonata is not None,
                             )
-                            unbatched = frozen_features(frontend, observation, device)
+                            indices = None
+                            if post_sonata is not None:
+                                seed = _stable_seed(f"{trajectory_id}:{view_id}", post_sonata["seed"], 0)
+                                indices = sample_encoded_indices(
+                                    observation, post_sonata["count"], seed, method=post_sonata["method"],
+                                )
+                                metadata["post_sonata_sampling"] = dict(post_sonata, view_seed=seed)
+                            unbatched = frozen_features(frontend, observation, device,
+                                                       encoded_point_indices=indices)
                             for key in REMOVED_FEATURES:
                                 unbatched.pop(key, None)
                             unbatched["language_token_ids"] = row["features"]["language_token_ids"].clone()
@@ -677,7 +691,8 @@ def main() -> None:
                         output_step = execution.get("output_step")
                         record = {
                             **base, "observation_source": observation_source,
-                            "sampling_receipt": metadata.get("multiview_sampling"),
+                            "sampling_receipt": metadata.get("post_sonata_sampling",
+                                                             metadata.get("multiview_sampling")),
                             "current_step": str(current_step), "prediction": prediction,
                             "gt": gt, "metric_target_available": metric_target is not None,
                             "metric_target_error": metric_target_error, "metrics": metrics,

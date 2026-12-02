@@ -1,20 +1,31 @@
 # 独立自主决策版本 v3
 
-2026-11-24 新增[网页上传与三维推理界面](WEB_INFERENCE_ZH.md)：运行 `bash run_inference_web.sh`，通过浏览器上传输入、填写指令、查看三维对照和下载 STEP。默认地址 http://127.0.0.1:8780。
+项目目录、常用入口和实验结果位置见[目录与文档导航](docs/README.md)。启动脚本按用途放在 `scripts/`，Python 工具可通过[分类索引](tools/README.md)查找。
 
-2026-11-24 新增[论文主模型完整推理入口](INFERENCE_PAPER_ZH.md)：输入当前 STEP、当前点云、目标点云和文本，重新计算冻结前端特征，输出下一步动作及执行后的 STEP。入口为 `run_inference.sh`，默认使用 2026-10-13 论文主实验权重，无需目标 STEP 或训练缓存。
+| 内容 | 位置 |
+| --- | --- |
+| 模型与数据处理源码 | `minimal_cad/` |
+| 网页推理界面 | `inference_web/` |
+| 使用说明、训练说明、历史实验报告 | `docs/` |
+| 数据准备、训练与评测启动脚本 | `scripts/` |
+| 数据状态与预检记录 | `reports/` |
+| 本地数据、权重、实验产物 | `data/`、`weights/`、`runs/` |
 
-2026-09-19 新增 [128 条真实数据对照说明](EXPERIMENT_REAL128_ZH.md)：train112/val16，与原大实验按相同案例比较，入口为 `run_scale128.sh`。最新结果以各运行目录的实际状态与报告为准。
+2026-11-24 新增[网页上传与三维推理界面](docs/guides/WEB_INFERENCE_ZH.md)：运行 `bash run_inference_web.sh`，通过浏览器上传输入、填写指令、查看三维对照和下载 STEP。默认地址 http://127.0.0.1:8780。
 
-同日新增用户指定的 [BS16 / LR0.0006 重训对照](EXPERIMENT_REAL128_BS16_ZH.md)，使用同一批128条数据，入口为 `run_scale128.sh bs16-*`。
+2026-11-24 新增[论文主模型完整推理入口](docs/guides/INFERENCE_PAPER_ZH.md)：输入当前 STEP、当前点云、目标点云和文本，重新计算冻结前端特征，输出下一步动作及执行后的 STEP。入口为 `run_inference.sh`，默认使用 2026-10-13 论文主实验权重，无需目标 STEP 或训练缓存。
+
+2026-09-19 新增 [128 条真实数据对照说明](docs/experiments/EXPERIMENT_REAL128_ZH.md)：train112/val16，与原大实验按相同案例比较，入口为 `scripts/experiments/run_scale128.sh`。最新结果以各运行目录的实际状态与报告为准。
+
+同日新增用户指定的 [BS16 / LR0.0006 重训对照](docs/experiments/EXPERIMENT_REAL128_BS16_ZH.md)，使用同一批128条数据，入口为 `scripts/experiments/run_scale128.sh bs16-*`。
 
 本版本从 `CAD-VLA-FLOW-SKETCH-20260914` 单独建立。旧源码、缓存、权重和执行结果保持原样。大框架仍为冻结 R20-C/Sonata 几何观察 → 可训练 action/profile/loop/curve 层级解码 → Profile/Distance FSQ64 → 两个独立有界 Flow → 真实 CAD 编译执行。没有 RL。
 
-2026-09-17 新增用户明确授权的 train900/val100 实验入口 `run_scale1000.sh`，使用小批次与 Profile/Distance 各 0.5 mm 参数误差验收；说明见 [EXPERIMENT_REAL1000_ZH.md](EXPERIMENT_REAL1000_ZH.md)。下文 train32/val4 描述的是保留的原始实验与旧入口，不是新实验的规模上限。
+2026-09-17 新增用户明确授权的 train900/val100 实验入口 `scripts/experiments/run_scale1000.sh`，使用小批次与 Profile/Distance 各 0.5 mm 参数误差验收；说明见 [EXPERIMENT_REAL1000_ZH.md](docs/experiments/EXPERIMENT_REAL1000_ZH.md)。下文 train32/val4 描述的是保留的原始实验与旧入口，不是新实验的规模上限。
 
 这里的“自主”指网络的语义选择不再由规则替换；不表示移除了 CAD 数据结构、数值域或物理合法性约束，也不表示前端参与端到端训练。
 
-跨服务器安装、权重校验、推理和训练入口见 [服务器迁移](PORTABLE_ZH.md)。
+跨服务器安装、权重校验、推理和训练入口见 [服务器迁移](docs/guides/PORTABLE_ZH.md)。
 
 ## 从模型决策中移除的规则
 
@@ -37,7 +48,7 @@
 
 ## 数据和训练边界
 
-原始小规模入口 `run_autonomous.sh` 从已有无两项先验的 train32/val4 缓存构建新缓存，逐 tensor 检查保留观察与全部标签一致，再移除三项语义 mask。v3 增加角色头，拒绝旧架构权重直接续训；从同 seed 20260914 开始监督训练。
+原始小规模入口 `scripts/training/run_autonomous.sh` 从已有无两项先验的 train32/val4 缓存构建新缓存，逐 tensor 检查保留观察与全部标签一致，再移除三项语义 mask。v3 增加角色头，拒绝旧架构权重直接续训；从同 seed 20260914 开始监督训练。
 
 训练先离散、后 Flow；训练阶段允许显式 GT 父级/GT code 作监督条件，自由评估及导出只走模型预测。离散训练门槛未稳定时不进入正式 Flow；2+2 dry 的 `--force-stage2` 仅检查代码路径，不算学习质量通过。
 
@@ -46,11 +57,11 @@
 输出目录：`/home/amax/LFM/cad_vla_flow_runs/cad_autonomous_train32_20260916_v1`。所有阶段拒绝覆盖已存在的输出目录；只使用 GPU3，训练遵守 `/tmp/cad_vla_minimal_gpu3.lock`。没有默认加载全量数据。
 
 ```bash
-bash run_autonomous.sh tests
-bash run_autonomous.sh prepare
-bash run_autonomous.sh dry
-bash run_autonomous.sh train
-bash run_autonomous.sh cad
+bash scripts/training/run_autonomous.sh tests
+bash scripts/training/run_autonomous.sh prepare
+bash scripts/training/run_autonomous.sh dry
+bash scripts/training/run_autonomous.sh train
+bash scripts/training/run_autonomous.sh cad
 ```
 
 CAD 阶段分别报告编译、执行、有效实体、严格目标几何验收，失败样本保留原预测和原因。阶段结果以各次 run 的实际 JSON 为准；新增源码和文档本身不是训练完成或准确率改善的证据。

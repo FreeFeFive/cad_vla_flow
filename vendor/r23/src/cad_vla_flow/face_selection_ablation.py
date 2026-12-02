@@ -426,7 +426,23 @@ class FaceSelectionAblationModel(nn.Module):
         )
         return _clean(features, mask), summary
 
-    def forward(self, batch: Mapping[str, torch.Tensor]) -> dict[str, Any]:
+    def _sample_encoded_surface(
+        self, points: torch.Tensor, normals: torch.Tensor, mask: torch.Tensor,
+        indices: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        encoded = self.surface_encoder.backbone(points, normals, mask)
+        safe_indices = indices.clamp_min(0)
+        valid = indices.ge(0) & mask.gather(1, safe_indices)
+        selected = encoded.gather(1, safe_indices.unsqueeze(-1).expand(-1, -1, encoded.shape[-1]))
+        safe_mask = valid.clone()
+        safe_mask[~valid.any(dim=1), 0] = True
+        features, summary = self.surface_encoder.summarize(_clean(selected, valid), safe_mask)
+        return _clean(features, valid), summary, valid
+
+    def forward(
+        self, batch: Mapping[str, torch.Tensor], *,
+        encoded_point_indices: tuple[torch.Tensor, torch.Tensor] | None = None,
+    ) -> dict[str, Any]:
         entity_mask = batch["entity_mask"].bool()
         pointer_mask = batch["pointer_mask"].bool() & entity_mask
         operation_mask = batch[
@@ -442,8 +458,18 @@ class FaceSelectionAblationModel(nn.Module):
         goal_xyz = _clean(batch["goal_points"], goal_mask)
         current_normals = _clean(batch["current_normals"], current_mask)
         goal_normals = _clean(batch["goal_normals"], goal_mask)
-        current, current_summary = self._surface(current_xyz, current_normals, current_mask)
-        goal, goal_summary = self._surface(goal_xyz, goal_normals, goal_mask)
+        if encoded_point_indices is None:
+            current, current_summary = self._surface(current_xyz, current_normals, current_mask)
+            goal, goal_summary = self._surface(goal_xyz, goal_normals, goal_mask)
+        else:
+            if self.variant != "C":
+                raise ValueError("Post-Sonata sampling requires the dense R20-C frontend")
+            current, current_summary, current_mask = self._sample_encoded_surface(
+                current_xyz, current_normals, current_mask, encoded_point_indices[0],
+            )
+            goal, goal_summary, goal_mask = self._sample_encoded_surface(
+                goal_xyz, goal_normals, goal_mask, encoded_point_indices[1],
+            )
         face_mask = batch["pointercad_face_mask"].bool() & entity_mask
         edge_mask = batch["pointercad_edge_mask"].bool()
         # Exclude edges touching invalid face slots before the graph sees them.

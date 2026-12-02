@@ -183,6 +183,7 @@ def rebuild_rollout_observation(
     *,
     rollout_sample_id: str,
     sampling_protocol: Mapping[str, Any] | None = None,
+    full_cloud: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Re-observe an executed STEP while retaining the row's final goal.
 
@@ -232,7 +233,9 @@ def rebuild_rollout_observation(
     seed = int(proof.get("sampling_seed", 20260910))
     source_sample_id = str(template_metadata.get("source_sample_id") or rollout_sample_id)
     sampling_proof = None
-    if sampling_protocol is None:
+    if full_cloud:
+        current_indices = goal_indices = slice(None)
+    elif sampling_protocol is None:
         rng = np.random.default_rng(_stable_seed(source_sample_id, seed, 0))
         current_indices = _sample_indices(
             len(current["points"]), point_count, rng=rng, positive=None, positive_fraction=0.25
@@ -259,6 +262,10 @@ def rebuild_rollout_observation(
         "normalization_center": torch.from_numpy(center.astype(np.float32)),
         "normalization_scale": torch.tensor(point_scale, dtype=torch.float32),
     }
+    if full_cloud:
+        for prefix in ("current", "goal"):
+            item[f"{prefix}_point_mask"] = torch.ones(len(item[f"{prefix}_points"]), dtype=torch.bool)
+        item["point_mask"] = item["current_point_mask"]
 
     max_entities = int(template_item["entity_features"].shape[0])
     feature_dim = int(template_item["entity_features"].shape[1])

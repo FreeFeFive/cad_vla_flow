@@ -78,13 +78,13 @@ case "${1:-}" in
       --splits train --max-per-split 1000 --workers 4 ;;
   pipeline)
     mkdir -p "$scale_run/logs"
-    bash "$scale_project/run_scale10000_language_fixed.sh" prepare \
+    bash "$scale_project/scripts/experiments/run_scale10000_language_fixed.sh" prepare \
       >"$scale_run/logs/prepare.log" 2>&1
-    bash "$scale_project/run_scale10000_language_fixed.sh" cache \
+    bash "$scale_project/scripts/experiments/run_scale10000_language_fixed.sh" cache \
       >"$scale_run/logs/cache.log" 2>&1
-    bash "$scale_project/run_scale10000_language_fixed.sh" language \
+    bash "$scale_project/scripts/experiments/run_scale10000_language_fixed.sh" language \
       >"$scale_run/logs/language.log" 2>&1
-    bash "$scale_project/run_scale10000_language_fixed.sh" train \
+    bash "$scale_project/scripts/experiments/run_scale10000_language_fixed.sh" train \
       >"$scale_run/logs/train.log" 2>&1 ;;
   auto)
     mkdir -p "$scale_run/logs"
@@ -97,16 +97,16 @@ case "${1:-}" in
       sleep 30
       waited=$((waited + 30))
     done
-    bash "$scale_project/run_scale10000_language_fixed.sh" prepare-dry \
+    bash "$scale_project/scripts/experiments/run_scale10000_language_fixed.sh" prepare-dry \
       >"$scale_run/logs/prepare_dry.log" 2>&1
-    bash "$scale_project/run_scale10000_language_fixed.sh" cache-dry \
+    bash "$scale_project/scripts/experiments/run_scale10000_language_fixed.sh" cache-dry \
       >"$scale_run/logs/cache_dry.log" 2>&1
-    bash "$scale_project/run_scale10000_language_fixed.sh" language-dry \
+    bash "$scale_project/scripts/experiments/run_scale10000_language_fixed.sh" language-dry \
       >"$scale_run/logs/language_dry.log" 2>&1
-    bash "$scale_project/run_scale10000_language_fixed.sh" dry \
+    bash "$scale_project/scripts/experiments/run_scale10000_language_fixed.sh" dry \
       >"$scale_run/logs/dry.log" 2>&1
-    bash "$scale_project/run_scale10000_language_fixed.sh" pipeline ;;
+    bash "$scale_project/scripts/experiments/run_scale10000_language_fixed.sh" pipeline ;;
   *)
-    echo 'Usage: bash run_scale10000_language_fixed.sh tests|select|prepare-dry|cache-dry|language-dry|dry|prepare|cache|language|train|cad-val|cad-train1000|pipeline|auto' >&2
+    echo 'Usage: bash scripts/experiments/run_scale10000_language_fixed.sh tests|select|prepare-dry|cache-dry|language-dry|dry|prepare|cache|language|train|cad-val|cad-train1000|pipeline|auto' >&2
     exit 2 ;;
 esac

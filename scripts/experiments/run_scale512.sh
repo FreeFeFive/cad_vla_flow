@@ -47,7 +47,7 @@ case "${1:-}" in
       --splits train val --max-per-split 448 --workers 4
     ;;
   *)
-    echo 'Usage: bash run_scale512.sh tests|dry|train|cad' >&2
+    echo 'Usage: bash scripts/experiments/run_scale512.sh tests|dry|train|cad' >&2
     exit 2
     ;;
 esac

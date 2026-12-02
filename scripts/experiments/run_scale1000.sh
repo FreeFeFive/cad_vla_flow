@@ -41,5 +41,5 @@ case "${1:-}" in
     exec "$scale_python" tools/evaluate_cad.py --cache "$scale_run/cache1000/cache.pt" \
       --run-dir "$scale_run/train_v1" --output-dir "$scale_run/cad_v1" \
       --train-limit 900 --val-limit 100 --splits train val --max-per-split 900 --workers 4 ;;
- *) echo 'Usage: bash run_scale1000.sh tests|gt-preflight|prepare|cache-dry|dry|cache|train|cad' >&2; exit 2 ;;
+ *) echo 'Usage: bash scripts/experiments/run_scale1000.sh tests|gt-preflight|prepare|cache-dry|dry|cache|train|cad' >&2; exit 2 ;;
 esac

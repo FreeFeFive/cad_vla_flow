@@ -34,10 +34,10 @@ Profile：目标有效几何槽位中，最终 Flow 输出相对 GT 的最大绝
 
 ## 检查与入口
 
-`bash run_scale1000.sh tests`：237 passed，8 skipped（旧 v2 哈希身份对照，与 v3 的主动架构变化不兼容）。`bash -n run_scale1000.sh`、修改 Python 文件 py_compile 通过。首次直接 pytest 因缺少项目 PYTHONPATH 未能收集，使用项目入口环境后通过。
+`bash scripts/experiments/run_scale1000.sh tests`：237 passed，8 skipped（旧 v2 哈希身份对照，与 v3 的主动架构变化不兼容）。`bash -n scripts/experiments/run_scale1000.sh`、修改 Python 文件 py_compile 通过。首次直接 pytest 因缺少项目 PYTHONPATH 未能收集，使用项目入口环境后通过。
 
 GT preflight：4/4 通过；train2/val2、每阶段两次更新的 GPU smoke 已完成，约 2.3 秒，峰值 allocated 144507904 bytes。该 smoke 的质量门槛未通过，属于代码路径诊断，不是训练效果证据。
 
 CAD 评估扩展到最多 4 个独立 FreeCAD 进程，各写独立案例目录。已用旧版本 4 个已知案例进行并行复跑，compiled/executed/solid_valid/success/quality_rejections 均与历史结果一致；新 smoke 的 4 个未训练充分预测也完整记录了失败，未替换答案。
 
-入口：`bash run_scale1000.sh cache` → `train` → `cad`。真实状态分别见 cache1000/cache_report.json、train_v1/status.json 和 cad_v1/summary.json；本文不代表这些后续阶段已经完成。
+入口：`bash scripts/experiments/run_scale1000.sh cache` → `train` → `cad`。真实状态分别见 cache1000/cache_report.json、train_v1/status.json 和 cad_v1/summary.json；本文不代表这些后续阶段已经完成。

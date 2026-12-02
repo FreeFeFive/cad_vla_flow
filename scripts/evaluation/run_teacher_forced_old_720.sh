@@ -6,7 +6,7 @@ tf_old_python=/home/amax/anaconda3/envs/lfm/bin/python
 tf_old_checkpoint=/data1/LFM_data/cad_vla_flow_runs/cad_autonomous_fusion360_stage3_dagger_i01_train_full2051_20261013_v2/final.pt
 tf_old_sha=13d2cf73ed77648664c883ae4eb5dd51ba6a131a4e153b6fe70826f085c3c31f
 if [[ $# -ne 1 ]]; then
-    echo 'Usage: bash run_teacher_forced_old_720.sh preflight|smoke|shard0|shard1|report'
+    echo 'Usage: bash scripts/evaluation/run_teacher_forced_old_720.sh preflight|smoke|shard0|shard1|report'
     exit 2
 fi
 export PYTHONPATH="$tf_old_project:/home/amax/LFM/CAD-VLA-FLOW-ONLINE-RL-R23-QCRIT-HOTFIX3-20260911/src:/home/amax/LFM/src:/home/amax/LFM:/data1/models-sht/models/repos/sonata"

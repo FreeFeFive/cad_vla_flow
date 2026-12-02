@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Independent v3 outputs; no implicit resume, no full-data loading.
 set -euo pipefail
-source "$(dirname -- "${BASH_SOURCE[0]}")/scripts/env.sh"
+source "$(dirname -- "${BASH_SOURCE[0]}")/../env.sh"
 autonomous_project=$cad_repo
 autonomous_run="${CAD_VLA_RUNS:-$cad_repo/runs}/autonomous32"
 autonomous_python=(uv run --project "$cad_repo" --no-sync python)
 if [[ $# -ne 1 ]]; then
-    echo 'Usage: bash run_autonomous.sh tests|prepare|dry|train|cad' >&2
+    echo 'Usage: bash scripts/training/run_autonomous.sh tests|prepare|dry|train|cad' >&2
     exit 2
 fi
 export OMP_NUM_THREADS=4

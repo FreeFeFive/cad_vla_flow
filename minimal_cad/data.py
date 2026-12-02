@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+import numpy as np
 import torch
 
 from .runtime import DEFAULT_SOURCE, FRONTEND_ASSETS, WEIGHTS, configure_imports
@@ -269,8 +270,46 @@ def load_frozen_c(checkpoint: str | Path, config: Mapping, receipt: Mapping, voc
     }
 
 
+def _farthest_point_order(points: np.ndarray, count: int, first: int) -> np.ndarray:
+    order = np.empty(count, dtype=np.int64)
+    distances = np.full(len(points), np.inf, dtype=np.float32)
+    index = first
+    for step in range(count):
+        order[step] = index
+        delta = points - points[index]
+        np.minimum(distances, np.einsum("ij,ij->i", delta, delta), out=distances)
+        distances[index] = -1
+        index = int(distances.argmax())
+    return order
+
+
+def sample_encoded_indices(item: Mapping[str, Any], count: int, seed: int, *, method: str = "random"):
+    """Choose the original point indices to gather after Sonata restores its features."""
+    if count < 1:
+        raise ValueError("Post-Sonata point count must be positive")
+    rng = np.random.default_rng(seed)
+    indices = []
+    for prefix in ("current", "goal"):
+        mask = item.get(f"{prefix}_point_mask", item["point_mask"])
+        valid = torch.where(mask)[0].cpu().numpy()
+        selected = torch.full((count,), -1, dtype=torch.long)
+        size = min(count, len(valid))
+        if method == "random":
+            order = rng.permutation(len(valid))[:size]
+        elif method == "fps":
+            points = item[f"{prefix}_points"][valid].cpu().numpy()
+            order = _farthest_point_order(points, size, int(rng.integers(len(valid)))) if size else valid
+        else:
+            raise ValueError(f"Unknown post-Sonata point sampling method: {method}")
+        selected[:size] = torch.from_numpy(valid[order])
+        indices.append(selected)
+    return tuple(indices)
+
+
 @torch.no_grad()
-def frozen_features(model, item: Mapping[str, Any], device: torch.device) -> dict[str, torch.Tensor]:
+def frozen_features(model, item: Mapping[str, Any], device: torch.device, *,
+                    encoded_point_indices: tuple[torch.Tensor, torch.Tensor] | None = None
+                    ) -> dict[str, torch.Tensor]:
     captured = {}
 
     def condition_hook(module, inputs, output):
@@ -284,7 +323,14 @@ def frozen_features(model, item: Mapping[str, Any], device: torch.device) -> dic
     observation = {key: item[key].unsqueeze(0).to(device)
                    for key in OBSERVATION_FIELDS if key in item}
     try:
-        output = model(observation)
+        if encoded_point_indices is None:
+            output = model(observation)
+            point_count = 1024
+        else:
+            output = model(observation, encoded_point_indices=tuple(
+                indices.unsqueeze(0).to(device) for indices in encoded_point_indices
+            ))
+            point_count = sum(len(indices) for indices in encoded_point_indices)
     finally:
         for handle in handles:
             handle.remove()
@@ -300,7 +346,7 @@ def frozen_features(model, item: Mapping[str, Any], device: torch.device) -> dic
         "base_pointer_logits": output["pointer_logits"][0].detach().float().cpu(),
         "scale": item["normalization_scale"].float().clone(),
     })
-    if features["memory"].shape != (1033 + len(item["entity_mask"]), 1088):
+    if features["memory"].shape != (9 + point_count + len(item["entity_mask"]), 1088):
         raise ValueError("C dense memory lost point tokens or changed channel width")
     for key in ("memory", "entities", "pointer_keys"):
         if not torch.isfinite(features[key]).all():

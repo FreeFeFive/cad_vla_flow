@@ -1,6 +1,6 @@
 # 论文主模型：完整输入到 STEP 推理
 
-入口：[run_inference.sh](/home/amax/LFM/CAD-VLA-FLOW-AUTONOMOUS-20260916/run_inference.sh)，对应 [infer_paper.py](/home/amax/LFM/CAD-VLA-FLOW-AUTONOMOUS-20260916/infer_paper.py)。
+入口：[run_inference.sh](../../run_inference.sh)，对应 [infer_paper.py](../../infer_paper.py)。
 
 输入是**当前 STEP、当前点云、目标点云、英文文本**；输出是**下一步预测动作和执行后的 STEP**。不需要目标 STEP、GT 动作、训练缓存或训练标签。默认加载论文主实验的 2026-10-13 DAgger i01 权重，SHA256 以 `13d2cf73` 开头，不加载后续三轮 DAgger 或早期 train1000 权重。
 

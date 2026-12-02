@@ -4,7 +4,7 @@ tf_project=/home/amax/LFM/CAD-VLA-FLOW-AUTONOMOUS-20260916
 tf_root=/home/amax/LFM/cad_vla_flow_runs/cad_external_four_closedloop_20261018_v1/official_pc_pipeline_v2/ours_teacher_forced_strict720_v1
 tf_python=/home/amax/anaconda3/envs/lfm/bin/python
 if [[ $# -ne 1 ]]; then
-    echo 'Usage: bash run_teacher_forced_720.sh preflight|smoke|shard0|shard1|report'
+    echo 'Usage: bash scripts/evaluation/run_teacher_forced_720.sh preflight|smoke|shard0|shard1|report'
     exit 2
 fi
 export PYTHONPATH="$tf_project:/home/amax/LFM/CAD-VLA-FLOW-ONLINE-RL-R23-QCRIT-HOTFIX3-20260911/src:/home/amax/LFM/src:/home/amax/LFM:/data1/models-sht/models/repos/sonata"

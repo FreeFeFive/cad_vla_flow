@@ -38,7 +38,7 @@ bash /home/amax/LFM/CAD-VLA-FLOW-AUTONOMOUS-20260916/run_inference_web.sh --port
 
 每次任务保存到 `/home/amax/LFM/cad_vla_flow_runs/cad_web_inference/<任务编号>/`：上传文件在 `uploads/`，模型输出在 `output/`，三维预览在 `scene.json`，进度在 `state.json`，实际运行记录在 `run.log`。原输入、权重和历史实验不覆盖。服务重启后，未完成的任务会明确标记为中断，保留文件并允许重新提交。
 
-完整命令行接口与模型能力边界见[完整推理说明](/home/amax/LFM/CAD-VLA-FLOW-AUTONOMOUS-20260916/INFERENCE_PAPER_ZH.md)。网页依赖已在本机环境中具备，依赖声明位于项目的 `web` 可选依赖。
+完整命令行接口与模型能力边界见[完整推理说明](INFERENCE_PAPER_ZH.md)。网页依赖已在本机环境中具备，依赖声明位于项目的 `web` 可选依赖。
 
 ## 2026-11-24 验证
 

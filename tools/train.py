@@ -28,6 +28,7 @@ from minimal_cad.metrics import discrete_metrics, physical_metrics
 from minimal_cad.model import MinimalCADModel, ModelConfig
 from minimal_cad.batched import RowBatches, evaluate_rows
 from minimal_cad.mixture import BalancedRowSampler
+from minimal_cad.runtime import gpu_lock_path
 
 TRAINING_SCHEMA = "cad_autonomous.two_stage.v3"
 CHECKPOINT_SCHEMA = "cad_autonomous.checkpoint.v3"
@@ -87,6 +88,8 @@ def parse_args():
                         help="replicate the actor across all visible CUDA devices")
     parser.add_argument("--force-stage2", action="store_true",
                         help="explicit conditional diagnostic even when free discrete gate fails")
+    parser.add_argument("--fixed-stage-budget", action="store_true",
+                        help="run the full update budget even after an early stable gate pass")
     return parser.parse_args()
 
 
@@ -326,22 +329,22 @@ def main():
     visible_devices = []
     if args.device.startswith("cuda"):
         visible_gpu = os.environ.get("CUDA_VISIBLE_DEVICES")
-        gpu_locks = {
-            "0": "/tmp/cad_vla_minimal_gpu0.lock",
-            "1": "/tmp/cad_vla_minimal_gpu1.lock",
-            "3": "/tmp/cad_vla_minimal_gpu3.lock",
+        gpu_ids = {
+            "0": "0",
+            "1": "1",
+            "3": "3",
             # Historical MIG UUID retained for older GPU3-based runs.
-            "GPU-9bcacdb0-d674-c6e1-1a75-c02ce4b674b0": "/tmp/cad_vla_minimal_gpu3.lock",
+            "GPU-9bcacdb0-d674-c6e1-1a75-c02ce4b674b0": "3",
         }
         visible_devices = [item.strip() for item in (visible_gpu or "").split(",") if item.strip()]
-        if not visible_devices or any(item not in gpu_locks for item in visible_devices):
+        if not visible_devices or any(item not in gpu_ids for item in visible_devices):
             raise ValueError(
                 "This bounded pilot requires physical GPU 0, 1, or 3 via CUDA_VISIBLE_DEVICES"
             )
         if args.data_parallel and len(visible_devices) < 2:
             raise ValueError("--data-parallel requires at least two visible CUDA devices")
         for physical in visible_devices:
-            lock = Path(gpu_locks[physical]).open("a")
+            lock = gpu_lock_path(gpu_ids[physical]).open("a")
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             gpu_locks_held.append(lock)
     # This new directory contains only this attempt; never resume into old runs.
@@ -588,7 +591,8 @@ def main():
                                       "gate": gate}, ensure_ascii=False), flush=True)
                     coverage_ready = (not args.batch_size or train.sampler is None or
                                       train.sampler.stage_coverage_complete)
-                    if gate_streak >= 2 and step >= args.eval_every and coverage_ready:
+                    if (not args.fixed_stage_budget and gate_streak >= 2
+                            and step >= args.eval_every and coverage_ready):
                         break
             frozen_after = named_digest([(n, p) for n, p in model.named_parameters() if n in frozen_names])
             if frozen_after != frozen_before:

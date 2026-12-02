@@ -67,7 +67,8 @@ def load_cloud(path):
 
 def sample_cloud(cloud, count, rng):
     points = cloud["points"]
-    indices = rng.choice(len(points), count, replace=len(points) < count)
+    indices = (slice(None) if count is None else
+               rng.choice(len(points), count, replace=len(points) < count))
     if cloud["normals"] is not None:
         return points[indices], cloud["normals"][indices], "provided"
     # Estimate only the selected points' normals using the full cloud.
@@ -150,7 +151,7 @@ def prepare_current_step(current_step, output, freecad_cmd, seed, timeout):
     return payload
 
 
-def build_observation(current, target, geometry, frontend_config, seed):
+def build_observation(current, target, geometry, frontend_config, seed, *, full_cloud=False):
     """Cloud features use supplied clouds; entity candidates use only current STEP."""
     configure_legacy()
     from cad_foundation.vla.point_delta import load_surface_points, point_cloud_scale
@@ -173,14 +174,16 @@ def build_observation(current, target, geometry, frontend_config, seed):
     item, normal_sources = {}, {}
     rng = np.random.default_rng(seed)
     for prefix, cloud in (("current", current), ("goal", target)):
-        points, normals, method = sample_cloud(cloud, count, rng)
+        points, normals, method = sample_cloud(cloud, None if full_cloud else count, rng)
         item[prefix + "_points"] = torch.from_numpy(
             ((points - center) / scale).astype(np.float32)
         )
         item[prefix + "_normals"] = torch.from_numpy(normals.astype(np.float32))
+        if full_cloud:
+            item[prefix + "_point_mask"] = torch.ones(len(points), dtype=torch.bool)
         normal_sources[prefix] = method
     item.update(
-        point_mask=torch.ones(count, dtype=torch.bool),
+        point_mask=torch.ones(len(item["current_points"]), dtype=torch.bool),
         normalization_center=torch.from_numpy(center),
         normalization_scale=torch.tensor(scale),
     )

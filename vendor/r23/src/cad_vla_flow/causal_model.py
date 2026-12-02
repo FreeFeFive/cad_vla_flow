@@ -329,10 +329,13 @@ class SurfaceTokenEncoder(nn.Module):
         normals: torch.Tensor,
         mask: torch.Tensor,
     ) -> tuple[torch.Tensor, torch.Tensor]:
-        point_features = self.project(
-            self.backbone(points, normals, mask).to(self.project[0].weight.dtype)
-        )
-        queries = self.queries.expand(points.shape[0], -1, -1)
+        return self.summarize(self.backbone(points, normals, mask), mask)
+
+    def summarize(
+        self, encoded: torch.Tensor, mask: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        point_features = self.project(encoded.to(self.project[0].weight.dtype))
+        queries = self.queries.expand(encoded.shape[0], -1, -1)
         tokens, _ = self.resampler(
             queries,
             point_features,

@@ -18,7 +18,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import torch
 
 from minimal_cad.data import DEFAULT_CHECKPOINT as FRONTEND_CHECKPOINT
-from minimal_cad.data import DEFAULT_CONFIG, frozen_features
+from minimal_cad.data import DEFAULT_CONFIG, frozen_features, sample_encoded_indices
 from minimal_cad.io import atomic_json, digest
 from minimal_cad.runtime import RUNS, WEIGHTS, configure_imports, freecad_command
 
@@ -149,6 +149,7 @@ def main(argv=None):
     current, target = load_cloud(args.current_points), load_cloud(args.target_points)
     # Loading the small actor on CPU also validates its schema before CAD work.
     model, spec, sha256 = load_actor(args.checkpoint, torch.device("cpu"))
+    sampling = spec.get("post_sonata_sampling")
     language, text_receipt = encode_instruction(args.text, spec)
     frontend_config = json.loads(DEFAULT_CONFIG.read_text())
     if args.output_dir is None:
@@ -190,7 +191,8 @@ def main(argv=None):
             args.current_step, output, args.freecad_cmd, args.seed, args.timeout
         )
         item, metadata = build_observation(
-            current, target, geometry, frontend_config, args.seed
+            current, target, geometry, frontend_config, args.seed,
+            full_cloud=sampling is not None,
         )
         atomic_json(output / "observation.json", metadata)
         summary["observation"] = {
@@ -207,7 +209,17 @@ def main(argv=None):
         frontend, receipt = load_frontend(device)
         # Preserve the precision policy used to create the original frontend cache.
         torch.set_float32_matmul_precision("highest")
-        features = frozen_features(frontend, item, device)
+        indices = None
+        if sampling is not None:
+            indices = sample_encoded_indices(
+                item, sampling["count"], sampling["seed"], method=sampling["method"]
+            )
+            summary["observation"]["post_sonata_sampling"] = {
+                **sampling,
+                "input_points": [len(current["points"]), len(target["points"])],
+                "valid_tokens": [int(index.ge(0).sum()) for index in indices],
+            }
+        features = frozen_features(frontend, item, device, encoded_point_indices=indices)
         for name in (
             "base_operation_logits",
             "base_pointer_logits",

@@ -24,10 +24,11 @@ from minimal_cad.cad_validation import execute_prediction
 from minimal_cad.dagger import (DAGGER_RECEIPT_SCHEMA, DaggerShardWriter, aggregate_cache,
                                 discover_rollout_cases, oracle_admitted,
                                 pointercad_asset)
-from minimal_cad.data import frozen_features, load_cache
+from minimal_cad.data import frozen_features, load_cache, sample_encoded_indices
 from minimal_cad.debug_report import json_value
 from minimal_cad.io import atomic_json, digest, source_hashes
 from minimal_cad.probe_inputs import rebuild_rollout_observation
+from minimal_cad.runtime import gpu_lock_path
 from tools.prepare_autonomous_cache import REMOVED_FEATURES
 from tools.run_multistep_closed_loop import (DEFAULT_FREECAD, load_frontend,
                                              prepared_row_path,
@@ -131,10 +132,12 @@ def _rebuild(args: argparse.Namespace, source_row: dict, split: str, index: int,
     sample_id, brep = pointercad_asset(step_dir)
     surface = step_dir / "current.surface.npz"
     current_step = Path(case["current_step"])
+    cloud_options = {"full_cloud": True} if args.spec.get("post_sonata_sampling") is not None else {}
     observation, metadata = rebuild_rollout_observation(
         template["observation"], source_row["metadata"], surface,
         current_step, brep, rollout_sample_id=sample_id,
         sampling_protocol=case.get("sampling_protocol"),
+        **cloud_options,
     )
     targets = remap_rollout_target(observation, metadata, source_row, args.spec)
     recomputed, sealed = json_value(targets), case["gt"]
@@ -257,6 +260,7 @@ def main() -> None:
                             train_limit=args.source_train_limit or 10000,
                             val_limit=args.source_val_limit)
         args.spec = source["spec"]
+        sampling = args.spec.get("post_sonata_sampling")
         candidates = select_candidates(discover_rollout_cases(args.rollout_dir),
                                        args.max_candidates, args.candidate_selection)
         if not candidates and not args.new_rows_only:
@@ -298,9 +302,9 @@ def main() -> None:
             raise ValueError("oracle admission rejected every candidate; no DAgger cache created")
 
         torch.set_num_threads(4)
-        torch.set_float32_matmul_precision("high")
+        torch.set_float32_matmul_precision("highest" if sampling is not None else "high")
         device = torch.device(args.device)
-        with Path(f"/tmp/cad_vla_minimal_gpu{physical_gpu}.lock").open("a") as lock:
+        with gpu_lock_path(physical_gpu).open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             frontend, frontend_receipt = load_frontend(device)
             dagger_rows = []
@@ -313,7 +317,17 @@ def main() -> None:
                     source_row = source[value["split"]][value["index"]]
                     observation, metadata, targets = _rebuild(
                         args, source_row, value["split"], value["index"], case_path)
-                    features = frozen_features(frontend, observation, device)
+                    if sampling is None:
+                        features = frozen_features(frontend, observation, device)
+                    else:
+                        receipt = case["sampling_receipt"]
+                        if any(receipt.get(key) != value for key, value in sampling.items()):
+                            raise ValueError("DAgger sampling contract differs from the rollout")
+                        indices = sample_encoded_indices(
+                            observation, sampling["count"], receipt["view_seed"], method=sampling["method"],
+                        )
+                        features = frozen_features(frontend, observation, device,
+                                                   encoded_point_indices=indices)
                     for key in REMOVED_FEATURES:
                         features.pop(key, None)
                     features["language_token_ids"] = source_row["features"]["language_token_ids"].clone()

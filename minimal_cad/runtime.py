@@ -14,6 +14,12 @@ RUNS = Path(os.environ.get("CAD_VLA_RUNS", ROOT / "runs")).expanduser().resolve(
 FRONTEND_ASSETS = WEIGHTS / "frontend-contract"
 
 
+def gpu_lock_path(physical_gpu: str) -> Path:
+    """Use the second lock only for an explicitly co-scheduled GPU process."""
+    suffix = "-shared" if os.environ.get("CAD_VLA_SHARE_GPU") == "1" else ""
+    return Path(f"/tmp/cad_vla_minimal_gpu{physical_gpu}{suffix}.lock")
+
+
 def configure_imports(source_root: Path = DEFAULT_SOURCE) -> None:
     for path in (VENDOR, VENDOR / "sonata", source_root / "src"):
         if str(path) not in sys.path:

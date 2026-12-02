@@ -15,11 +15,11 @@
 入口：
 
 ```bash
-bash run_scale128.sh prepare
-bash run_scale128.sh dry
-bash run_scale128.sh train
-bash run_scale128.sh cad
-bash run_scale128.sh report
+bash scripts/experiments/run_scale128.sh prepare
+bash scripts/experiments/run_scale128.sh dry
+bash scripts/experiments/run_scale128.sh train
+bash scripts/experiments/run_scale128.sh cad
+bash scripts/experiments/run_scale128.sh report
 ```
 
 各阶段拒绝覆盖已有输出。GPU阶段使用物理GPU3与共享锁。当前状态以 `train_v1/status.json`、`cad_v1/summary.json` 为准；最终比较位于 `comparison_v1/RESULTS_ZH.md`。训练进行中的指标不是最终结论。
@@ -36,4 +36,4 @@ bash run_scale128.sh report
 
 额外的4条GT执行诊断（1条成功对照、3条失败案例）见 `execution_audit4_v2`。3条失败案例输入GT仍失败：1条支持面float32精度造成接触间隙；1条旧Join目标允许分离体；1条旧Cut目标与当前几何相同。后两条历史执行器直接fuse/cut，现执行器要求存在相交实体，证明数据/执行语义不一致。该诊断是定向抽例，不代表总体发生率。优先修复数据与执行链路，再做架构消融。完整解释在 `architecture_audit_v1/ANALYSIS_ZH.md`。
 
-检查记录：`bash -n run_scale128.sh`通过；`bash run_scale1000.sh tests`为248 passed、8 skipped；`bash run_scale128.sh dry/train/cad/report`均完成。后加的两个执行诊断脚本通过py_compile和真实FreeCAD运行。诊断初版因FreeCAD不接受自定义CLI选项而中断，证据保留在execution_audit4_v1；改为环境变量传参后在v2完成。原目标审计也修复了不必要的模型模块导入后通过。没有修改模型核心、数据集、既有权重或既有预测。
+检查记录：`bash -n scripts/experiments/run_scale128.sh`通过；`bash scripts/experiments/run_scale1000.sh tests`为248 passed、8 skipped；`bash scripts/experiments/run_scale128.sh dry/train/cad/report`均完成。后加的两个执行诊断脚本通过py_compile和真实FreeCAD运行。诊断初版因FreeCAD不接受自定义CLI选项而中断，证据保留在execution_audit4_v1；改为环境变量传参后在v2完成。原目标审计也修复了不必要的模型模块导入后通过。没有修改模型核心、数据集、既有权重或既有预测。
